@@ -4,6 +4,7 @@
     python scripts/upload_r2.py --check                      # 접속만 확인(업로드 안 함)
     python scripts/upload_r2.py --data-dir <폴더> --dry-run  # 올릴 목록만 출력
     python scripts/upload_r2.py --data-dir <폴더>            # 업로드
+    python scripts/upload_r2.py --data-dir <폴더> --make-csv # parquet 에서 CSV 를 만들어 함께 업로드
 
 --data-dir 은 ff/ 폴더가 들어 있는 상위 폴더(예: .../koreafactors_data)다.
 접속 정보는 저장소 루트의 .env(R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID,
@@ -34,6 +35,31 @@ CONTENT_TYPES = {
     ".csv": "text/csv; charset=utf-8",
 }
 CACHE_CONTROL = "public, max-age=300"
+
+
+def make_csv(data_dir: Path) -> None:
+    """ff/<이름>.parquet 와 같은 이름의 .csv 를 ff/ 에 만든다(UTF-8, 날짜는 ISO 문자열 그대로)."""
+    import pandas as pd
+
+    for name in NAMES:
+        src = data_dir / "ff" / f"{name}.parquet"
+        if not src.exists():
+            sys.exit(f"파일 없음: {src}")
+        df = pd.read_parquet(src)
+        for col in df.columns:
+            # 종목 수처럼 정수인데 float 로 저장된 열은 정수(빈칸 허용)로 쓴다
+            if col == "n_stocks" and df[col].dtype.kind == "f":
+                df[col] = df[col].astype("Int64")
+        df.to_csv(src.with_suffix(".csv"), index=False, encoding="utf-8")
+
+
+def check_parquet(path: Path) -> None:
+    """빈 파일·0행 데이터로 운영 데이터를 덮어쓰지 않도록 올리기 전에 점검한다."""
+    import pyarrow.parquet as pq
+
+    rows = pq.ParquetFile(path).metadata.num_rows
+    if rows == 0:
+        sys.exit(f"0행 parquet 는 올리지 않는다: {path}")
 
 
 def load_env(path: Path) -> dict[str, str]:
@@ -68,6 +94,7 @@ def main() -> int:
     ap.add_argument("--data-dir", type=Path)
     ap.add_argument("--check", action="store_true", help="접속·버킷 확인만")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--make-csv", action="store_true", help="parquet 에서 CSV 를 만들어 함께 올림")
     args = ap.parse_args()
 
     s3, bucket = client_and_bucket()
@@ -78,12 +105,16 @@ def main() -> int:
     if not args.data_dir:
         sys.exit("--data-dir 가 필요하다")
 
+    if args.make_csv:
+        make_csv(args.data_dir)
     files = []
     for name in NAMES:
         for ext in (".parquet", ".csv"):
             path = args.data_dir / "ff" / f"{name}{ext}"
             if not path.exists():
                 sys.exit(f"파일 없음: {path}")
+            if ext == ".parquet":
+                check_parquet(path)
             files.append((path, f"ff/{name}{ext}", ext))
 
     for path, key, ext in files:

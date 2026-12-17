@@ -41,6 +41,12 @@
   --q4: #b52b20;
   --q5: #86190f;
 
+  /* 글자 크기: 이 네 단계만 쓴다 (제목 h1 은 clamp) */
+  --fs-xs: 13px;
+  --fs-sm: 14px;
+  --fs-base: 15px;
+  --fs-lg: 20px;
+
   --radius-sm: 8px;
   --radius: 10px;
   --radius-lg: 14px;
@@ -97,7 +103,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--fs-base);
   line-height: 1.6;
   color: var(--ink);
   background: var(--bg);
@@ -297,7 +303,7 @@ pre {
 .lede {
   margin: 10px 0 0;
   max-width: 60em;
-  font-size: 15.5px;
+  font-size: var(--fs-base);
   color: var(--ink-2);
   word-break: keep-all;
 }
@@ -320,12 +326,12 @@ pre {
   padding: 16px 20px 0;
 }
 .card-head h2 {
-  font-size: 15px;
+  font-size: var(--fs-base);
   font-weight: 700;
 }
 .card-sub {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   color: var(--ink-3);
 }
 
@@ -340,7 +346,7 @@ pre {
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -450,7 +456,7 @@ pre {
   display: block;
   padding: 0;
   margin-bottom: 6px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--ink-3);
 }
@@ -478,7 +484,7 @@ pre {
   min-height: 28px;
   padding: 0 11px;
   border-radius: 6px;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   font-weight: 550;
   color: var(--ink-2);
   cursor: pointer;
@@ -526,7 +532,7 @@ pre {
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
 }
 .preset-row {
@@ -543,7 +549,7 @@ pre {
   background: transparent;
   color: var(--ink-2);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
 }
@@ -561,11 +567,11 @@ pre {
 
 /* 표 크기는 변수로 둔다. 홈 한 화면 배치에서는 행 여백만 화면 높이에 비례시킨다 */
 .summary-card {
-  --st-title: 19px;
-  --st-sub: 14px;
-  --st-font: 20px;
-  --st-head: 15px;
-  --st-unit: 14px;
+  --st-title: var(--fs-lg);
+  --st-sub: var(--fs-sm);
+  --st-font: var(--fs-lg);
+  --st-head: var(--fs-base);
+  --st-unit: var(--fs-sm);
   --st-pad-y: 14px;
 }
 .summary-card .card-head {
@@ -670,7 +676,7 @@ pre {
   background: none;
   color: var(--ink-3);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -710,7 +716,7 @@ pre {
 }
 .panel-title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
@@ -735,7 +741,7 @@ pre {
   justify-content: center;
   gap: 10px;
   color: var(--ink-3);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   background: color-mix(in srgb, var(--surface) 70%, transparent);
   text-align: center;
   padding: 24px;
@@ -776,7 +782,7 @@ pre {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   color: var(--ink-2);
 }
 .legend li {
@@ -822,7 +828,7 @@ pre {
 .updates-list time {
   font-variant-numeric: tabular-nums;
   color: var(--ink-3);
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 .contact-name {
   margin: 0;
@@ -847,7 +853,7 @@ pre {
 .contact-kind {
   width: 80px;
   flex: none;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--ink-3);
 }
 
@@ -860,7 +866,7 @@ pre {
 .file-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 .file-table th,
 .file-table td {
@@ -870,7 +876,7 @@ pre {
   vertical-align: top;
 }
 .file-table thead th {
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   color: var(--ink-2);
   font-weight: 650;
   border-bottom-color: var(--border-strong);
@@ -882,7 +888,7 @@ pre {
 }
 .file-table .file-name {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
@@ -893,7 +899,7 @@ pre {
 }
 .file-table .cols {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   color: var(--ink-2);
 }
 .file-table .size {
@@ -907,7 +913,7 @@ pre {
 }
 .group-row th {
   background: var(--surface-2);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--ink);
 }
@@ -923,11 +929,11 @@ pre {
 .toc {
   position: sticky;
   top: calc(var(--header-h) + 24px);
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
 }
 .toc p {
   margin: 0 0 8px;
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   font-weight: 650;
   color: var(--ink-3);
 }
@@ -952,11 +958,11 @@ pre {
 
 .prose {
   max-width: 780px;
-  font-size: 15.5px;
+  font-size: var(--fs-base);
   line-height: 1.75;
 }
 .prose h2 {
-  font-size: 22px;
+  font-size: var(--fs-lg);
   font-weight: 720;
   margin: 48px 0 14px;
   padding-top: 8px;
@@ -991,7 +997,7 @@ pre {
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   line-height: 1.65;
 }
 .factor-def {
@@ -1002,7 +1008,7 @@ pre {
   background: var(--surface);
 }
 .factor-def h3 {
-  font-size: 15.5px;
+  font-size: var(--fs-base);
   margin: 0 0 6px;
 }
 .factor-def p {
@@ -1028,7 +1034,7 @@ pre {
   display: grid;
   grid-template-columns: 1.1fr repeat(3, 1fr);
   gap: 6px;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   line-height: 1.4;
 }
 .sort-grid > div {
@@ -1038,7 +1044,7 @@ pre {
 .sort-grid span {
   display: block;
   color: var(--ink-3);
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 .sort-corner {
   color: var(--ink-3);
@@ -1054,7 +1060,7 @@ pre {
 }
 .sort-cell strong {
   display: block;
-  font-size: 16px;
+  font-size: var(--fs-base);
 }
 .sort-cell.low {
   background: color-mix(in srgb, var(--q1) 16%, var(--surface));
@@ -1075,20 +1081,20 @@ pre {
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 .formula-grid strong {
   display: block;
   margin-bottom: 4px;
 }
 .formula-grid code {
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   color: var(--ink-2);
 }
 .sort-notes {
   margin: 14px 0 0;
   padding-left: 18px;
-  font-size: 14px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 
@@ -1165,7 +1171,7 @@ pre {
   }
   .site-nav a {
     padding: 10px 5px 12px;
-    font-size: 13.5px;
+    font-size: var(--fs-sm);
     letter-spacing: -0.01em;
   }
   .site-nav a[aria-current="page"]::after {
@@ -1201,7 +1207,7 @@ pre {
   .stats-table th[scope="row"] .unit {
     display: block;
     margin-left: 0;
-    font-size: 11px;
+    font-size: var(--fs-xs);
   }
   .stats-table th:last-child,
   .stats-table td:last-child {
@@ -1259,7 +1265,7 @@ pre {
   }
   .sort-grid {
     grid-template-columns: 0.9fr repeat(3, 1fr);
-    font-size: 12.5px;
+    font-size: var(--fs-xs);
   }
   .sort-grid > div {
     padding: 8px;

@@ -107,19 +107,19 @@ function baseLayout(c) {
     linecolor: c.axis,
     tickcolor: c.axis,
     zerolinecolor: c.axis,
-    tickfont: { color: c.ink2, size: 11.5 },
-    title: { font: { color: c.ink2, size: 12 } },
+    tickfont: { color: c.ink2, size: 13 },
+    title: { font: { color: c.ink2, size: 13 } },
     automargin: true,
   };
   return {
     paper_bgcolor: c.surface,
     plot_bgcolor: c.surface,
-    font: { family: font, color: c.ink2, size: 12 },
+    font: { family: font, color: c.ink2, size: 13 },
     margin: isNarrow() ? { l: 8, r: 8, t: 8, b: 8 } : { l: 12, r: 16, t: 10, b: 10 },
     hoverlabel: {
       bgcolor: c.surface,
       bordercolor: c.axis,
-      font: { family: font, color: c.ink, size: 12.5 },
+      font: { family: font, color: c.ink, size: 13 },
       align: "left",
     },
     xaxis: { ...axis },
