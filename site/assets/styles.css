@@ -1547,3 +1547,49 @@ body.landing-page {
   font-size: var(--fs-xs);
   color: var(--ink-3);
 }
+
+/* 페이지 이동 */
+.pager {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.pager-buttons {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.pager-buttons button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.pager-buttons button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.pager-buttons button[aria-current="page"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.pager-buttons button:disabled:not([aria-current]) {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pager-info {
+  margin: 10px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
