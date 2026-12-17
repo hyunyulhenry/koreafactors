@@ -142,6 +142,33 @@ function setChartState(chartId, stateName, message) {
   if (message) $(".status-text", box).textContent = message;
 }
 
+// ---------- 차트 등장 효과: 왼쪽에서 최신까지 빠르게 그려진다 ----------
+
+const REVEAL_MS = 650;
+const canReveal = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// 다시 그리기 전에 선을 가려 두었다가(깜빡임 방지), 그린 뒤 왼쪽부터 드러낸다.
+function prepReveal(chartId) {
+  if (canReveal()) document.getElementById(chartId).setAttribute("data-reveal-prep", "");
+}
+
+function cancelReveal(chartId) {
+  document.getElementById(chartId).removeAttribute("data-reveal-prep");
+}
+
+function playReveal(chartId) {
+  const el = document.getElementById(chartId);
+  const layer = el.querySelector(".cartesianlayer .scatterlayer, .cartesianlayer .barlayer");
+  // 애니메이션을 먼저 걸고 가림막을 걷어야 첫 프레임부터 끊김이 없다.
+  if (layer && layer.animate && canReveal()) {
+    layer.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], {
+      duration: REVEAL_MS,
+      easing: "cubic-bezier(0.25, 0.6, 0.3, 1)",
+    });
+  }
+  el.removeAttribute("data-reveal-prep");
+}
+
 // ---------- 차트 ----------
 
 function renderCumulative(series) {
@@ -179,7 +206,7 @@ function renderCumulative(series) {
   };
   layout.yaxis = { ...layout.yaxis, title: { ...layout.yaxis.title, text: "누적 로그수익률" }, tickformat: ".2f" };
   layout.hovermode = "x";
-  Plotly.react(
+  const drawn = Plotly.react(
     "chart-cum",
     [
       {
@@ -197,6 +224,7 @@ function renderCumulative(series) {
     PLOT_CONFIG,
   );
   setChartState("chart-cum", "ready");
+  return drawn;
 }
 
 function renderAnnual(series) {
@@ -214,7 +242,7 @@ function renderAnnual(series) {
   layout.bargap = 0.22;
   layout.barcornerradius = 3;
   layout.hovermode = "closest";
-  Plotly.react(
+  const drawn = Plotly.react(
     "chart-annual",
     [
       {
@@ -230,6 +258,7 @@ function renderAnnual(series) {
     PLOT_CONFIG,
   );
   setChartState("chart-annual", "ready");
+  return drawn;
 }
 
 function quantileRows(rows) {
@@ -279,7 +308,7 @@ function renderQuantile(rows) {
   layout.bargap = 0.35;
   layout.barcornerradius = 4;
   layout.hovermode = "closest";
-  Plotly.react(
+  const drawn = Plotly.react(
     "chart-quantile",
     [
       {
@@ -295,6 +324,7 @@ function renderQuantile(rows) {
     PLOT_CONFIG,
   );
   setChartState("chart-quantile", "ready");
+  return drawn;
 }
 
 // ---------- 성과 요약 표 ----------
@@ -418,8 +448,11 @@ async function refresh({ keepDates = true } = {}) {
     renderStatsTable(current.series);
     $("#stats-table").removeAttribute("aria-busy");
     $$("[data-selection-title]").forEach((el) => (el.innerHTML = selectionTitle(current.series)));
+    prepReveal(activeChart);
     await renderActiveTab(token);
+    if (token === renderToken) playReveal(activeChart);
   } catch (error) {
+    cancelReveal(activeChart);
     if (token !== renderToken) return;
     console.error(error);
     $("#stats-table").removeAttribute("aria-busy");
@@ -429,18 +462,16 @@ async function refresh({ keepDates = true } = {}) {
 
 async function renderActiveTab(token = renderToken) {
   if (!current.series) return;
-  if (state.tab === "cum") renderCumulative(current.series);
-  else if (state.tab === "annual") renderAnnual(current.series);
-  else {
-    if (MARKET_WEIGHT_ONLY.has(state.factor)) {
-      renderQuantile([]);
-      return;
-    }
-    setChartState("chart-quantile", "loading", "불러오는 중…");
-    const rows = await loadQuintiles(state.frequency);
-    if (token !== renderToken) return;
-    renderQuantile(rows);
+  if (state.tab === "cum") return renderCumulative(current.series);
+  if (state.tab === "annual") return renderAnnual(current.series);
+  if (MARKET_WEIGHT_ONLY.has(state.factor)) {
+    renderQuantile([]);
+    return;
   }
+  setChartState("chart-quantile", "loading", "불러오는 중…");
+  const rows = await loadQuintiles(state.frequency);
+  if (token !== renderToken) return;
+  return renderQuantile(rows);
 }
 
 // 날짜만 바뀐 경우: 데이터는 그대로 두고 화면만 다시 그린다.
@@ -493,7 +524,17 @@ function selectTab(tab, focus = false) {
     if (selected && focus) btn.focus();
     document.getElementById(btn.getAttribute("aria-controls")).hidden = !selected;
   });
-  rerenderForDates();
+  if (!current.series) return;
+  const chartId = `chart-${tab}`;
+  prepReveal(chartId);
+  $$("[data-selection-title]").forEach((el) => (el.innerHTML = selectionTitle(current.series)));
+  renderActiveTab()
+    .then(() => playReveal(chartId))
+    .catch((error) => {
+      cancelReveal(chartId);
+      console.error(error);
+      setChartState(chartId, "error", "데이터를 불러오지 못했습니다.");
+    });
 }
 
 function bindEvents() {

@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Kimchi Data Library</title>
-    <meta name="description" content="한국 주식시장 팩터의 누적·연도별·5분위 수익률과 성과 통계." />
+    <meta name="description" content="한국 주식시장 팩터 수익률 데이터 라이브러리. Fama-French 5팩터와 모멘텀의 월별·일별 수익률을 제공합니다." />
     <link rel="canonical" href="https://www.koreafactors.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kimchi Data Library" />
     <meta property="og:title" content="Kimchi Data Library" />
-    <meta property="og:description" content="한국 주식시장 팩터의 누적·연도별·5분위 수익률과 성과 통계." />
+    <meta property="og:description" content="한국 주식시장 팩터 수익률 데이터 라이브러리. Fama-French 5팩터와 모멘텀의 월별·일별 수익률을 제공합니다." />
     <meta property="og:url" content="https://www.koreafactors.com/" />
     <meta property="og:image" content="https://www.koreafactors.com/assets/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -17,16 +17,15 @@
     <meta property="og:locale" content="ko_KR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Kimchi Data Library" />
-    <meta name="twitter:description" content="한국 주식시장 팩터의 누적·연도별·5분위 수익률과 성과 통계." />
+    <meta name="twitter:description" content="한국 주식시장 팩터 수익률 데이터 라이브러리. Fama-French 5팩터와 모멘텀의 월별·일별 수익률을 제공합니다." />
     <meta name="twitter:image" content="https://www.koreafactors.com/assets/og.png" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link rel="stylesheet" href="assets/styles.css" />
     <script src="assets/js/theme.js"></script>
-    <script src="vendor/plotly/plotly-basic.min.js" defer></script>
-    <script type="module" src="assets/js/factors.js"></script>
+    <script type="module" src="assets/js/landing.js"></script>
   </head>
-  <body class="home-page">
+  <body class="landing-page">
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     <header class="site-header">
       <div class="header-inner">
@@ -35,7 +34,8 @@
           <span>Kimchi Data Library</span>
         </a>
         <nav class="site-nav" aria-label="주 메뉴">
-          <a href="./" aria-current="page">팩터 수익률</a>
+          <a href="./" aria-current="page">소개</a>
+          <a href="factors.html">팩터 수익률</a>
           <a href="downloads.html">데이터 다운로드</a>
           <a href="methodology.html">방법론</a>
           <a href="updates.html">업데이트</a>
@@ -48,117 +48,35 @@
       </div>
     </header>
 
-    <main id="main" class="home">
-      <h1 class="sr-only">팩터 수익률</h1>
-      <div class="home-grid">
-        <aside class="home-side">
-          <section class="card controls" aria-label="조회 조건">
-            <fieldset class="control-group">
-              <legend>팩터</legend>
-              <div class="segmented factor-segmented" id="factor-group"></div>
-            </fieldset>
-            <div class="controls-row">
-              <fieldset class="control-group">
-                <legend>주기</legend>
-                <div class="segmented">
-                  <input type="radio" name="frequency" id="freq-monthly" value="monthly" checked /><label for="freq-monthly">월별</label>
-                  <input type="radio" name="frequency" id="freq-daily" value="daily" /><label for="freq-daily">일별</label>
-                </div>
-              </fieldset>
-              <fieldset class="control-group">
-                <legend>가중 방식</legend>
-                <div class="segmented">
-                  <input type="radio" name="weight" id="weight-vw" value="vw" checked /><label for="weight-vw">가치가중</label>
-                  <input type="radio" name="weight" id="weight-ew" value="ew" /><label for="weight-ew">동일가중</label>
-                </div>
-              </fieldset>
-            </div>
-            <fieldset class="control-group">
-              <legend>기간</legend>
-              <div class="period-row">
-                <label class="sr-only" for="start-date">시작일</label>
-                <input class="date-input" type="date" id="start-date" />
-                <label class="sr-only" for="end-date">종료일</label>
-                <input class="date-input" type="date" id="end-date" />
-              </div>
-              <div class="preset-row" role="group" aria-label="기간 빠른 선택">
-                <button type="button" data-years="1">1Y</button>
-                <button type="button" data-years="5">5Y</button>
-                <button type="button" data-years="10">10Y</button>
-                <button type="button" data-years="all">전체</button>
-              </div>
-            </fieldset>
-          </section>
-        </aside>
-        <div class="home-main">
-          <section class="card chart-card" aria-label="차트">
-            <div class="tablist" role="tablist" aria-label="차트 종류">
-              <button role="tab" id="tab-cum" aria-controls="panel-cum" aria-selected="true" tabindex="0" data-tab="cum">누적 수익률</button>
-              <button role="tab" id="tab-annual" aria-controls="panel-annual" aria-selected="false" tabindex="-1" data-tab="annual">연도별 수익률</button>
-              <button role="tab" id="tab-quantile" aria-controls="panel-quantile" aria-selected="false" tabindex="-1" data-tab="quantile">5분위</button>
-            </div>
+    <main id="main" class="landing">
+      <div class="landing-inner">
+        <h1 class="landing-title"><span>Kimchi</span> Data Library</h1>
+        <p class="landing-lead">한국 주식시장 팩터 수익률 데이터 라이브러리</p>
+        <p class="landing-text">
+          한국 주식시장의 Fama-French 5팩터와 모멘텀(MOM) 수익률을 월별·일별로 제공합니다.
+          본시장 보통주(스팩·우선주·리츠 제외, 상장폐지 종목 포함)로 만들고, 매일 갱신합니다.
+        </p>
 
-            <div class="tab-panel" role="tabpanel" id="panel-cum" aria-labelledby="tab-cum">
-              <div class="panel-head"><p class="panel-title" data-selection-title></p></div>
-              <div class="chart-box" data-state="loading">
-                <div class="chart" id="chart-cum" role="img" aria-label="누적 로그수익률 선 차트"></div>
-                <div class="chart-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="status-text">불러오는 중…</span></div>
-              </div>
-            </div>
+        <nav class="landing-cards" aria-label="바로가기">
+          <a class="landing-card" href="factors.html">
+            <strong>팩터 수익률</strong>
+            <span>누적·연도별·5분위 수익률과 성과 요약을 차트로 봅니다.</span>
+          </a>
+          <a class="landing-card" href="downloads.html">
+            <strong>데이터 다운로드</strong>
+            <span>월별·일별 수익률 CSV 파일을 내려받습니다.</span>
+          </a>
+          <a class="landing-card" href="methodology.html">
+            <strong>방법론</strong>
+            <span>팩터 구성 방법과 통계 정의를 확인합니다.</span>
+          </a>
+        </nav>
 
-            <div class="tab-panel" role="tabpanel" id="panel-annual" aria-labelledby="tab-annual" hidden>
-              <div class="panel-head">
-                <p class="panel-title" data-selection-title></p>
-                <ul class="legend" aria-label="범례">
-                  <li><span class="swatch" style="background: var(--bar-pos)"></span>상승(0 위)</li>
-                  <li><span class="swatch" style="background: var(--bar-neg)"></span>하락(0 아래)</li>
-                </ul>
-              </div>
-              <div class="chart-box" data-state="loading">
-                <div class="chart" id="chart-annual" role="img" aria-label="연도별 수익률 막대 차트"></div>
-                <div class="chart-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="status-text">불러오는 중…</span></div>
-              </div>
-            </div>
-
-            <div class="tab-panel" role="tabpanel" id="panel-quantile" aria-labelledby="tab-quantile" hidden>
-              <div class="panel-head">
-                <p class="panel-title" data-selection-title></p>
-                <div class="segmented" role="radiogroup" aria-label="5분위 지표">
-                  <input type="radio" name="qview" id="qview-annual" value="annual" checked /><label for="qview-annual">연율 수익률</label>
-                  <input type="radio" name="qview" id="qview-sharpe" value="sharpe" /><label for="qview-sharpe">샤프지수</label>
-                </div>
-              </div>
-              <div class="chart-box" data-state="loading">
-                <div class="chart" id="chart-quantile" role="img" aria-label="5분위 포트폴리오 막대 차트"></div>
-                <div class="chart-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="status-text">불러오는 중…</span></div>
-              </div>
-            </div>
-          </section>
-          <section class="card summary-card" aria-labelledby="stats-title">
-            <div class="card-head">
-              <h2 id="stats-title">성과 요약</h2>
-              <p class="card-sub" id="stats-sub">월별 수익률 기준</p>
-            </div>
-            <table class="stats-table" id="stats-table">
-              <caption class="sr-only" id="stats-caption">성과 요약</caption>
-              <thead>
-                <tr>
-                  <th scope="col">지표</th>
-                  <th scope="col" data-window="1y">최근 1년<span class="th-sub"></span></th>
-                  <th scope="col" data-window="5y">최근 5년<span class="th-sub"></span></th>
-                  <th scope="col" data-window="10y">최근 10년<span class="th-sub"></span></th>
-                  <th scope="col" data-window="full">전체<span class="th-sub"></span></th>
-                </tr>
-              </thead>
-              <tbody id="stats-body">
-                <tr><th scope="row">수익률<span class="unit">연율 %</span></th><td class="na">–</td><td class="na">–</td><td class="na">–</td><td class="na">–</td></tr>
-                <tr><th scope="row">변동성<span class="unit">연율 %</span></th><td class="na">–</td><td class="na">–</td><td class="na">–</td><td class="na">–</td></tr>
-                <tr><th scope="row">샤프지수</th><td class="na">–</td><td class="na">–</td><td class="na">–</td><td class="na">–</td></tr>
-                <tr><th scope="row">MDD<span class="unit">최대낙폭 %</span></th><td class="na">–</td><td class="na">–</td><td class="na">–</td><td class="na">–</td></tr>
-              </tbody>
-            </table>
-          </section>
-        </div>
+        <section class="landing-news" aria-labelledby="news-title" hidden>
+          <h2 id="news-title">업데이트</h2>
+          <ul id="news-list"></ul>
+          <a class="landing-more" href="updates.html">전체 보기</a>
+        </section>
       </div>
     </main>
   </body>

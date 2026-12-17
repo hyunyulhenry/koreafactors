@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kimchi Data Library</title>
+    <meta name="description" content="한국 주식시장 팩터의 누적·연도별·5분위 수익률과 성과 통계." />
+    <link rel="canonical" href="https://www.koreafactors.com/factors.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kimchi Data Library" />
+    <meta property="og:title" content="Kimchi Data Library" />
+    <meta property="og:description" content="한국 주식시장 팩터의 누적·연도별·5분위 수익률과 성과 통계." />
+    <meta property="og:url" content="https://www.koreafactors.com/factors.html" />
+    <meta property="og:image" content="https://www.koreafactors.com/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kimchi Data Library" />
+    <meta name="twitter:description" content="한국 주식시장 팩터의 누적·연도별·5분위 수익률과 성과 통계." />
+    <meta name="twitter:image" content="https://www.koreafactors.com/assets/og.png" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="assets/js/theme.js"></script>
+    <script src="vendor/plotly/plotly-basic.min.js" defer></script>
+    <script type="module" src="assets/js/factors.js"></script>
+  </head>
+  <body class="home-page">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./">
+          <svg class="brand-flag" viewBox="-36 -24 72 48" aria-hidden="true"><rect x="-36" y="-24" width="72" height="48" fill="#fff"/><g transform="rotate(-56.3099)"><circle r="12" fill="#cd2e3a"/><path fill="#0047a0" d="M0-12A6 6 0 0 0 0 0A6 6 0 0 1 0 12A12 12 0 0 1 0-12Z"/><path stroke="#000" stroke-width="2.6" d="M-6-28.1H6M-6-23.7H6M-6-19.3H6M-6 19.3H6M-6 23.7H6M-6 28.1H6"/><path stroke="#fff" stroke-width="2" d="M0 17.5V30"/></g><g transform="rotate(-123.6901)"><path stroke="#000" stroke-width="2.6" d="M-6-28.1H6M-6-23.7H6M-6-19.3H6M-6 19.3H6M-6 23.7H6M-6 28.1H6"/><path stroke="#fff" stroke-width="2" d="M0-25.5V-21.9M0 17.5V21.1M0 26.3V29.9"/></g></svg>
+          <span>Kimchi Data Library</span>
+        </a>
+        <nav class="site-nav" aria-label="주 메뉴">
+          <a href="./">소개</a>
+          <a href="factors.html" aria-current="page">팩터 수익률</a>
+          <a href="downloads.html">데이터 다운로드</a>
+          <a href="methodology.html">방법론</a>
+          <a href="updates.html">업데이트</a>
+          <a href="contact.html">문의</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="home">
+      <h1 class="sr-only">팩터 수익률</h1>
+      <div class="home-grid">
+        <aside class="home-side">
+          <section class="card controls" aria-label="조회 조건">
+            <fieldset class="control-group">
+              <legend>팩터</legend>
+              <div class="segmented factor-segmented" id="factor-group"></div>
+            </fieldset>
+            <div class="controls-row">
+              <fieldset class="control-group">
+                <legend>주기</legend>
+                <div class="segmented">
+                  <input type="radio" name="frequency" id="freq-monthly" value="monthly" checked /><label for="freq-monthly">월별</label>
+                  <input type="radio" name="frequency" id="freq-daily" value="daily" /><label for="freq-daily">일별</label>
+                </div>
+              </fieldset>
+              <fieldset class="control-group">
+                <legend>가중 방식</legend>
+                <div class="segmented">
+                  <input type="radio" name="weight" id="weight-vw" value="vw" checked /><label for="weight-vw">가치가중</label>
+                  <input type="radio" name="weight" id="weight-ew" value="ew" /><label for="weight-ew">동일가중</label>
+                </div>
+              </fieldset>
+            </div>
+            <fieldset class="control-group">
+              <legend>기간</legend>
+              <div class="period-row">
+                <label class="sr-only" for="start-date">시작일</label>
+                <input class="date-input" type="date" id="start-date" />
+                <label class="sr-only" for="end-date">종료일</label>
+                <input class="date-input" type="date" id="end-date" />
+              </div>
+              <div class="preset-row" role="group" aria-label="기간 빠른 선택">
+                <button type="button" data-years="1">1Y</button>
+                <button type="button" data-years="5">5Y</button>
+                <button type="button" data-years="10">10Y</button>
+                <button type="button" data-years="all">전체</button>
+              </div>
+            </fieldset>
+          </section>
+        </aside>
+        <div class="home-main">
+          <section class="card chart-card" aria-label="차트">
+            <div class="tablist" role="tablist" aria-label="차트 종류">
+              <button role="tab" id="tab-cum" aria-controls="panel-cum" aria-selected="true" tabindex="0" data-tab="cum">누적 수익률</button>
+              <button role="tab" id="tab-annual" aria-controls="panel-annual" aria-selected="false" tabindex="-1" data-tab="annual">연도별 수익률</button>
+              <button role="tab" id="tab-quantile" aria-controls="panel-quantile" aria-selected="false" tabindex="-1" data-tab="quantile">5분위</button>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-cum" aria-labelledby="tab-cum">
+              <div class="panel-head"><p class="panel-title" data-selection-title></p></div>
+              <div class="chart-box" data-state="loading">
+                <div class="chart" id="chart-cum" role="img" aria-label="누적 로그수익률 선 차트"></div>
+                <div class="chart-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="status-text">불러오는 중…</span></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-annual" aria-labelledby="tab-annual" hidden>
+              <div class="panel-head">
+                <p class="panel-title" data-selection-title></p>
+                <ul class="legend" aria-label="범례">
+                  <li><span class="swatch" style="background: var(--bar-pos)"></span>상승(0 위)</li>
+                  <li><span class="swatch" style="background: var(--bar-neg)"></span>하락(0 아래)</li>
+                </ul>
+              </div>
+              <div class="chart-box" data-state="loading">
+                <div class="chart" id="chart-annual" role="img" aria-label="연도별 수익률 막대 차트"></div>
+                <div class="chart-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="status-text">불러오는 중…</span></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-quantile" aria-labelledby="tab-quantile" hidden>
+              <div class="panel-head">
+                <p class="panel-title" data-selection-title></p>
+                <div class="segmented" role="radiogroup" aria-label="5분위 지표">
+                  <input type="radio" name="qview" id="qview-annual" value="annual" checked /><label for="qview-annual">연율 수익률</label>
+                  <input type="radio" name="qview" id="qview-sharpe" value="sharpe" /><label for="qview-sharpe">샤프지수</label>
+                </div>
+              </div>
+              <div class="chart-box" data-state="loading">
+                <div class="chart" id="chart-quantile" role="img" aria-label="5분위 포트폴리오 막대 차트"></div>
+                <div class="chart-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="status-text">불러오는 중…</span></div>
+              </div>
+            </div>
+          </section>
+          <section class="card summary-card" aria-labelledby="stats-title">
+            <div class="card-head">
+              <h2 id="stats-title">성과 요약</h2>
+              <p class="card-sub" id="stats-sub">월별 수익률 기준</p>
+            </div>
+            <table class="stats-table" id="stats-table">
+              <caption class="sr-only" id="stats-caption">성과 요약</caption>
+              <thead>
+                <tr>
+                  <th scope="col">지표</th>
+                  <th scope="col" data-window="1y">최근 1년<span class="th-sub"></span></th>
+                  <th scope="col" data-window="5y">최근 5년<span class="th-sub"></span></th>
+                  <th scope="col" data-window="10y">최근 10년<span class="th-sub"></span></th>
+                  <th scope="col" data-window="full">전체<span class="th-sub"></span></th>
+                </tr>
+              </thead>
+              <tbody id="stats-body">
+                <tr><th scope="row">수익률<span class="unit">연율 %</span></th><td class="na">–</td><td class="na">–</td><td class="na">–</td><td class="na">–</td></tr>
+                <tr><th scope="row">변동성<span class="unit">연율 %</span></th><td class="na">–</td><td class="na">–</td><td class="na">–</td><td class="na">–</td></tr>
+                <tr><th scope="row">샤프지수</th><td class="na">–</td><td class="na">–</td><td class="na">–</td><td class="na">–</td></tr>
+                <tr><th scope="row">MDD<span class="unit">최대낙폭 %</span></th><td class="na">–</td><td class="na">–</td><td class="na">–</td><td class="na">–</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
