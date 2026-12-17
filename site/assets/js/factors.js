@@ -299,11 +299,11 @@ function renderQuantile(rows) {
 
 // ---------- 성과 요약 표 ----------
 
-// 선택한 주기의 수익률로 계산한다. 구간은 둘 다 월별 기준(마지막 12·60·120개월) — 일별은 그 달들의 일별 관측(stats.js).
-function renderStatsTable(series, monthlySeries) {
+// 선택한 주기의 수익률로 계산한다. 월별은 마지막 12·60·120개 관측, 일별은 달력 기준 구간(stats.js).
+function renderStatsTable(series) {
   const { dates, rets } = series;
   const daily = state.frequency === "daily";
-  const results = daily ? dailyWindowStats(dates, rets, monthlySeries.dates) : windowStats(rets);
+  const results = daily ? dailyWindowStats(dates, rets) : windowStats(rets);
   const rowsSpec = [
     { label: "수익률", unit: "연율 %", get: (s) => s.annReturn, fmt: (v) => fmtNum(v * 100) },
     { label: "변동성", unit: "연율 %", get: (s) => s.annVol, fmt: (v) => fmtNum(v * 100) },
@@ -411,11 +411,11 @@ async function refresh({ keepDates = true } = {}) {
   try {
     const weight = effectiveWeight();
     $("#stats-table").setAttribute("aria-busy", "true");
-    const [returns, monthly] = await Promise.all([loadReturns(state.frequency), loadReturns("monthly")]);
+    const returns = await loadReturns(state.frequency);
     if (token !== renderToken) return;
     current.series = getSeries(returns, state.factor, weight);
     syncDateBounds(current.series);
-    renderStatsTable(current.series, getSeries(monthly, state.factor, weight));
+    renderStatsTable(current.series);
     $("#stats-table").removeAttribute("aria-busy");
     $$("[data-selection-title]").forEach((el) => (el.innerHTML = selectionTitle(current.series)));
     await renderActiveTab(token);
