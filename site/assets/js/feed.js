@@ -41,6 +41,18 @@ function renderPager() {
   pager.append(nav, info);
 }
 
+// 페이지를 넘겨도 목록 높이가 변하지 않도록, 모든 페이지를 한 번씩 그려 가장 큰 높이로 맞춘다.
+function fixHeight() {
+  list.style.minHeight = "";
+  let tallest = 0;
+  for (let n = 1; n <= pageCount(); n++) {
+    renderNews(list, items.slice((n - 1) * PAGE_SIZE, n * PAGE_SIZE), { withSummary: true });
+    tallest = Math.max(tallest, list.offsetHeight);
+  }
+  list.style.minHeight = `${tallest}px`;
+  renderNews(list, items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), { withSummary: true });
+}
+
 function go(target, { push = true } = {}) {
   page = Math.min(Math.max(1, target), pageCount());
   renderNews(list, items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), { withSummary: true });
@@ -66,6 +78,14 @@ loadNews()
   .then((all) => {
     items = all;
     if (!items.length) return message("아직 공지가 없습니다.");
-    go(Number(new URLSearchParams(location.search).get("page")) || 1, { push: false });
+    page = Number(new URLSearchParams(location.search).get("page")) || 1;
+    page = Math.min(Math.max(1, page), pageCount());
+    fixHeight();
+    go(page, { push: false });
+    let timer;
+    addEventListener("resize", () => {
+      clearTimeout(timer);
+      timer = setTimeout(fixHeight, 150);
+    });
   })
   .catch(() => message("목록을 불러오지 못했습니다."));
