@@ -14,7 +14,7 @@ const FACTORS = [
 ];
 const MARKET_WEIGHT_ONLY = new Set(["RM", "RMRF"]);
 const BUCKETS = ["Q1", "Q2", "Q3", "Q4", "Q5"];
-const WEIGHT_LABEL = { vw: "가치가중", ew: "동일가중" };
+const WEIGHT_LABEL = { vw: "시가총액가중", ew: "동일가중" };
 const MINUS = "−";
 
 const state = {
@@ -544,7 +544,7 @@ function syncWeightControls() {
   const ew = $("#weight-ew");
   ew.disabled = marketOnly;
   $(`#weight-${effectiveWeight()}`).checked = true;
-  ew.nextElementSibling.title = marketOnly ? "시장 팩터는 가치가중만 제공합니다" : "";
+  ew.nextElementSibling.title = marketOnly ? "시장 팩터는 시가총액가중만 제공합니다" : "";
   $("#weight-note").hidden = !marketOnly;
   if (marketOnly) ew.setAttribute("aria-describedby", "weight-note");
   else ew.removeAttribute("aria-describedby");
