@@ -1,0 +1,29 @@
+name: 공지 동기화
+
+# Discussions 의 Announcements 글이 바뀌면 site/news.json 을 갱신해 커밋한다(Vercel 이 자동 배포).
+on:
+  discussion:
+    types: [created, edited, deleted, category_changed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || github.event.discussion.category.name == 'Announcements'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/sync_news.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: 변경 커밋
+        run: |
+          if [ -n "$(git status --porcelain site/news.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site/news.json
+            git commit -m "chore: 공지 동기화"
+            git push
+          fi

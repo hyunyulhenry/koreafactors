@@ -1530,3 +1530,20 @@ body.landing-page {
 .contact-second {
   margin-top: 16px;
 }
+
+/* 공지 항목: 제목 링크 + 요약 */
+.updates-list a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.updates-list a:hover {
+  text-decoration: underline;
+}
+
+.updates-list small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}

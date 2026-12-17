@@ -20,6 +20,14 @@ Fama-French 5팩터와 모멘텀(MOM)의 월별·일별 수익률, 포트폴리�
 
 이 저장소의 [Discussions](https://github.com/hyunyulhenry/koreafactors/discussions)에서 받습니다(Q&A·Ideas·General).
 
+## 공지 쓰는 법
+
+저장소 [Discussions](https://github.com/hyunyulhenry/koreafactors/discussions)의 **Announcements** 카테고리에 글을 쓰면, GitHub Actions(`.github/workflows/news.yml`)가 `site/news.json`을 갱신하고 사이트(소개·업데이트 페이지)에 자동 반영됩니다.
+
+- 제목 = 공지 제목, 본문 첫 문단 = 요약
+- 본문에 `날짜: 2026-12-17` 한 줄을 쓰면 그 날짜로 표시하고, 없으면 글을 쓴 날짜를 씁니다.
+- 수동 실행: Actions 탭에서 "공지 동기화"를 Run workflow. 로컬에서는 `python3 scripts/sync_news.py`.
+
 ## 데이터
 
 | 파일 | 내용 |
