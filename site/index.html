@@ -25,6 +25,7 @@
           <a href="downloads.html">데이터 다운로드</a>
           <a href="methodology.html">방법론</a>
           <a href="updates.html">업데이트</a>
+          <a href="contact.html">문의</a>
         </nav>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -36,7 +37,7 @@
     <main id="main" class="home">
       <h1 class="sr-only">팩터 수익률</h1>
       <div class="home-grid">
-        <div class="home-side">
+        <aside class="home-side">
           <section class="card controls" aria-label="조회 조건">
             <fieldset class="control-group">
               <legend>팩터</legend>
@@ -63,7 +64,6 @@
               <div class="period-row">
                 <label class="sr-only" for="start-date">시작일</label>
                 <input class="date-input" type="date" id="start-date" />
-                <span class="date-sep" aria-hidden="true">~</span>
                 <label class="sr-only" for="end-date">종료일</label>
                 <input class="date-input" type="date" id="end-date" />
               </div>
@@ -75,7 +75,51 @@
               </div>
             </fieldset>
           </section>
+        </aside>
+        <div class="home-main">
+          <section class="card chart-card" aria-label="차트">
+            <div class="tablist" role="tablist" aria-label="차트 종류">
+              <button role="tab" id="tab-cum" aria-controls="panel-cum" aria-selected="true" tabindex="0" data-tab="cum">누적 수익률</button>
+              <button role="tab" id="tab-annual" aria-controls="panel-annual" aria-selected="false" tabindex="-1" data-tab="annual">연도별 수익률</button>
+              <button role="tab" id="tab-quantile" aria-controls="panel-quantile" aria-selected="false" tabindex="-1" data-tab="quantile">5분위</button>
+            </div>
 
+            <div class="tab-panel" role="tabpanel" id="panel-cum" aria-labelledby="tab-cum">
+              <div class="panel-head"><p class="panel-title" data-selection-title></p></div>
+              <div class="chart-box" data-state="loading">
+                <div class="chart" id="chart-cum" role="img" aria-label="누적 로그수익률 선 차트"></div>
+                <div class="chart-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="status-text">불러오는 중…</span></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-annual" aria-labelledby="tab-annual" hidden>
+              <div class="panel-head">
+                <p class="panel-title" data-selection-title></p>
+                <ul class="legend" aria-label="범례">
+                  <li><span class="swatch" style="background: var(--bar-pos)"></span>상승(0 위)</li>
+                  <li><span class="swatch" style="background: var(--bar-neg)"></span>하락(0 아래)</li>
+                </ul>
+              </div>
+              <div class="chart-box" data-state="loading">
+                <div class="chart" id="chart-annual" role="img" aria-label="연도별 수익률 막대 차트"></div>
+                <div class="chart-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="status-text">불러오는 중…</span></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-quantile" aria-labelledby="tab-quantile" hidden>
+              <div class="panel-head">
+                <p class="panel-title" data-selection-title></p>
+                <div class="segmented" role="radiogroup" aria-label="5분위 지표">
+                  <input type="radio" name="qview" id="qview-annual" value="annual" checked /><label for="qview-annual">연율 수익률</label>
+                  <input type="radio" name="qview" id="qview-sharpe" value="sharpe" /><label for="qview-sharpe">샤프지수</label>
+                </div>
+              </div>
+              <div class="chart-box" data-state="loading">
+                <div class="chart" id="chart-quantile" role="img" aria-label="5분위 포트폴리오 막대 차트"></div>
+                <div class="chart-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="status-text">불러오는 중…</span></div>
+              </div>
+            </div>
+          </section>
           <section class="card summary-card" aria-labelledby="stats-title">
             <div class="card-head">
               <h2 id="stats-title">성과 요약</h2>
@@ -99,59 +143,8 @@
                 <tr><th scope="row">MDD<span class="unit">최대낙폭 %</span></th><td class="na">–</td><td class="na">–</td><td class="na">–</td><td class="na">–</td></tr>
               </tbody>
             </table>
-            <p class="table-note">
-              주기와 상관없이 월별 수익률로 계산(최근 N년 = 마지막 관측월부터 12·60·120개월). 샤프지수 = 수익률 ÷ 변동성, 무위험수익률 차감 없음.
-              <a href="methodology.html#stats">계산 방법</a>
-            </p>
           </section>
         </div>
-
-        <section class="card chart-card" aria-label="차트">
-          <div class="tablist" role="tablist" aria-label="차트 종류">
-            <button role="tab" id="tab-cum" aria-controls="panel-cum" aria-selected="true" tabindex="0" data-tab="cum">누적 수익률</button>
-            <button role="tab" id="tab-annual" aria-controls="panel-annual" aria-selected="false" tabindex="-1" data-tab="annual">연도별 수익률</button>
-            <button role="tab" id="tab-quantile" aria-controls="panel-quantile" aria-selected="false" tabindex="-1" data-tab="quantile">5분위</button>
-          </div>
-
-          <div class="tab-panel" role="tabpanel" id="panel-cum" aria-labelledby="tab-cum">
-            <div class="panel-head"><p class="panel-title" data-selection-title></p></div>
-            <div class="chart-box" data-state="loading">
-              <div class="chart" id="chart-cum" role="img" aria-label="누적 로그수익률 선 차트"></div>
-              <div class="chart-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="status-text">불러오는 중…</span></div>
-            </div>
-            <p class="panel-note">세로축은 누적 로그수익률(시작점 = 0). 차트를 드래그해 확대하면 기간이 함께 바뀝니다.</p>
-          </div>
-
-          <div class="tab-panel" role="tabpanel" id="panel-annual" aria-labelledby="tab-annual" hidden>
-            <div class="panel-head">
-              <p class="panel-title" data-selection-title></p>
-              <ul class="legend" aria-label="범례">
-                <li><span class="swatch" style="background: var(--bar-pos)"></span>상승(0 위)</li>
-                <li><span class="swatch" style="background: var(--bar-neg)"></span>하락(0 아래)</li>
-              </ul>
-            </div>
-            <div class="chart-box" data-state="loading">
-              <div class="chart" id="chart-annual" role="img" aria-label="연도별 수익률 막대 차트"></div>
-              <div class="chart-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="status-text">불러오는 중…</span></div>
-            </div>
-            <p class="panel-note">선택 기간 안의 수익률을 연도별로 복리 누적. 첫해·마지막 해는 일부 기간일 수 있습니다.</p>
-          </div>
-
-          <div class="tab-panel" role="tabpanel" id="panel-quantile" aria-labelledby="tab-quantile" hidden>
-            <div class="panel-head">
-              <p class="panel-title" data-selection-title></p>
-              <div class="segmented" role="radiogroup" aria-label="5분위 지표">
-                <input type="radio" name="qview" id="qview-annual" value="annual" checked /><label for="qview-annual">연율 수익률</label>
-                <input type="radio" name="qview" id="qview-sharpe" value="sharpe" /><label for="qview-sharpe">샤프지수</label>
-              </div>
-            </div>
-            <div class="chart-box" data-state="loading">
-              <div class="chart" id="chart-quantile" role="img" aria-label="5분위 포트폴리오 막대 차트"></div>
-              <div class="chart-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="status-text">불러오는 중…</span></div>
-            </div>
-            <p class="panel-note">Q1 = 신호 하위 20%, Q5 = 상위 20%. 연율 수익률은 평균 × 연 기간 수(산술), 샤프지수는 그 값 ÷ 연율 변동성.</p>
-          </div>
-        </section>
       </div>
     </main>
   </body>

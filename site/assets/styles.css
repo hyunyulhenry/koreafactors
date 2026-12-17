@@ -6,38 +6,42 @@
     "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #f1f3f6;
-  --border: #e3e6eb;
-  --border-strong: #cdd2da;
-  --ink: #14171c;
-  --ink-2: #464e5a;
-  --ink-3: #636b77;
-  --accent: #1b64be;
-  --accent-hover: #17549f;
+  --bg: #ffffff;
+  --surface: #fcfdfe;
+  --surface-2: #f1f5f9;
+  --border: #d3dbe5;
+  --border-strong: #b7c2cf;
+  --ink: #10161c;
+  --ink-2: #3f4a57;
+  --ink-3: #5b6676;
+  --accent: #0e4a84;
+  --accent-hover: #0a3a69;
   --accent-ink: #ffffff;
-  --focus: #1b64be;
+  --focus: #0e4a84;
   --danger-ink: #b42323;
   --flag-border: rgba(16, 24, 40, 0.18);
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  /* 선택 버튼: 틀은 흰 바탕, 선택된 칸만 옅은 파랑 채움 + 네이비 테두리·글자 */
+  --seg-bg: var(--surface);
+  --seg-checked-bg: #e6eef7;
+  --seg-checked-ring: var(--accent);
+  --seg-checked-ink: var(--accent);
 
   /* 차트 */
-  --chart-surface: #ffffff;
-  --chart-ink: #191c21;
-  --chart-ink-2: #5c6470;
-  --chart-grid: #ebedf0;
-  --chart-axis: #c2c7cf;
-  --series-1: #257de0;
+  --chart-surface: #fcfdfe;
+  --chart-ink: #10161c;
+  --chart-ink-2: #566170;
+  --chart-grid: #e6ebf1;
+  --chart-axis: #b7c2cf;
+  --series-1: #0e4a84;
   --bar-pos: #d64545;
-  --bar-neg: #257de0;
-  --q1: #84b9f3;
-  --q2: #519ced;
-  --q3: #257de0;
-  --q4: #1b64be;
-  --q5: #0f4a96;
+  --bar-neg: #2f6cab;
+  --q1: #8bb2dc;
+  --q2: #5d92c9;
+  --q3: #3474b6;
+  --q4: #1b5c9b;
+  --q5: #0e4a84;
 
-  --radius-sm: 6px;
+  --radius-sm: 8px;
   --radius: 10px;
   --radius-lg: 14px;
   --header-h: 56px;
@@ -53,27 +57,30 @@
   --ink: #eceef1;
   --ink-2: #b6bcc5;
   --ink-3: #8f96a0;
-  --accent: #6aabf1;
-  --accent-hover: #8dbff5;
+  --accent: #8ab8ea;
+  --accent-hover: #a9cbf0;
   --accent-ink: #0b1626;
-  --focus: #8dbff5;
+  --focus: #8ab8ea;
   --danger-ink: #f08a8a;
   --flag-border: rgba(255, 255, 255, 0.22);
-  --shadow-sm: none;
+  --seg-bg: var(--surface-2);
+  --seg-checked-bg: #172d45;
+  --seg-checked-ring: #5f95cf;
+  --seg-checked-ink: #d9e8f8;
 
   --chart-surface: #16181b;
   --chart-ink: #eceef1;
   --chart-ink-2: #9aa1ab;
   --chart-grid: #262a30;
   --chart-axis: #474d56;
-  --series-1: #4f9bef;
+  --series-1: #6aa3e0;
   --bar-pos: #eb6263;
-  --bar-neg: #338ced;
-  --q1: #1757ac;
-  --q2: #2370cd;
-  --q3: #338ced;
-  --q4: #6aabf1;
-  --q5: #9dc8f7;
+  --bar-neg: #4f8fd6;
+  --q1: #1f4f83;
+  --q2: #2c68a8;
+  --q3: #4683c6;
+  --q4: #74a6dc;
+  --q5: #a8c9ee;
 }
 
 *,
@@ -176,14 +183,16 @@ pre {
 }
 
 .header-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 28px;
+  gap: 16px;
   height: var(--header-h);
   padding: 0 24px;
 }
 
 .brand {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -206,9 +215,9 @@ pre {
 }
 
 .site-nav {
+  justify-self: center;
   display: flex;
   gap: 4px;
-  flex: 1;
 }
 .site-nav a {
   position: relative;
@@ -234,11 +243,12 @@ pre {
   right: 12px;
   bottom: -9px;
   height: 2px;
-  background: var(--ink);
+  background: var(--accent);
   border-radius: 2px;
 }
 
 .theme-toggle {
+  justify-self: end;
   display: inline-grid;
   place-items: center;
   width: 36px;
@@ -295,7 +305,6 @@ pre {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
 }
 
 .card-head {
@@ -344,10 +353,12 @@ pre {
 }
 .home-grid {
   display: grid;
-  grid-template-columns: 440px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr);
   gap: 16px;
+  align-items: start;
 }
-.home-side {
+.home-side,
+.home-main {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -369,15 +380,23 @@ pre {
   }
   .home-grid {
     height: 100%;
+    align-items: stretch;
   }
   .home-side {
     min-height: 0;
     overflow-y: auto;
   }
+  .home-main {
+    min-height: 0;
+  }
   .chart-card {
+    flex: 1;
     display: flex;
     flex-direction: column;
     min-height: 0;
+  }
+  .summary-card {
+    flex: none;
   }
   .chart-card .tab-panel {
     flex: 1;
@@ -390,7 +409,7 @@ pre {
   }
   .chart-card .chart-box {
     flex: 1;
-    min-height: 220px;
+    min-height: 200px;
     height: auto;
   }
 }
@@ -405,8 +424,8 @@ pre {
 }
 .controls-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .control-group {
@@ -414,6 +433,13 @@ pre {
   padding: 0;
   border: 0;
   min-width: 0;
+}
+.controls .segmented {
+  display: flex;
+}
+.controls .segmented label {
+  flex: 1 1 0;
+  padding: 0 6px;
 }
 .control-group legend {
   display: block;
@@ -429,7 +455,7 @@ pre {
   flex-wrap: wrap;
   gap: 2px;
   padding: 3px;
-  background: var(--surface-2);
+  background: var(--seg-bg);
   border: 1px solid var(--border);
   border-radius: 9px;
 }
@@ -458,10 +484,10 @@ pre {
   color: var(--ink);
 }
 .segmented input:checked + label {
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--seg-checked-bg);
+  color: var(--seg-checked-ink);
   font-weight: 650;
-  box-shadow: 0 0 0 1px var(--border-strong), var(--shadow-sm);
+  box-shadow: 0 0 0 1px var(--seg-checked-ring);
 }
 .segmented input:focus-visible + label {
   outline: 2px solid var(--focus);
@@ -471,22 +497,22 @@ pre {
   opacity: 0.4;
   cursor: not-allowed;
 }
-.factor-segmented {
-  display: flex;
+.controls .factor-segmented {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .factor-segmented label {
-  flex: 1 1 auto;
-  padding: 0 8px;
+  padding: 0 4px;
   letter-spacing: 0.01em;
 }
 
 .period-row {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
 }
 .date-input {
-  flex: 1 1 0;
+  width: 100%;
   min-width: 0;
   height: 34px;
   padding: 0 8px;
@@ -498,9 +524,6 @@ pre {
   font-size: 13.5px;
   font-variant-numeric: tabular-nums;
 }
-.date-sep {
-  color: var(--ink-3);
-}
 .preset-row {
   display: flex;
   gap: 4px;
@@ -509,7 +532,7 @@ pre {
 .preset-row button {
   flex: 1;
   min-height: 30px;
-  padding: 0 10px;
+  padding: 0 4px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: transparent;
@@ -524,9 +547,9 @@ pre {
   color: var(--ink);
 }
 .preset-row button[aria-pressed="true"] {
-  border-color: var(--ink);
-  color: var(--ink);
-  background: var(--surface);
+  border-color: var(--seg-checked-ring);
+  color: var(--seg-checked-ink);
+  background: var(--seg-checked-bg);
 }
 
 /* ---------- 성과 요약 표 ---------- */
@@ -540,17 +563,17 @@ pre {
   table-layout: fixed;
   margin-top: 6px;
   font-variant-numeric: tabular-nums;
-  font-size: 13.5px;
+  font-size: 15px;
 }
 .stats-table th,
 .stats-table td {
-  padding: 8px 6px;
+  padding: 10px 8px;
   border-bottom: 1px solid var(--border);
   text-align: right;
   white-space: nowrap;
 }
 .stats-table th:first-child {
-  width: 82px;
+  width: 150px;
   padding-left: 16px;
 }
 .stats-table th:last-child,
@@ -558,7 +581,7 @@ pre {
   padding-right: 16px;
 }
 .stats-table thead th {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
   color: var(--ink-2);
   border-bottom: 1px solid var(--border-strong);
@@ -569,7 +592,7 @@ pre {
   display: block;
   font-weight: 500;
   color: var(--ink-3);
-  font-size: 11px;
+  font-size: 11.5px;
 }
 .stats-table th[scope="row"],
 .stats-table thead th:first-child {
@@ -581,10 +604,10 @@ pre {
   line-height: 1.3;
 }
 .stats-table th[scope="row"] .unit {
-  display: block;
+  margin-left: 6px;
   font-weight: 450;
   color: var(--ink-3);
-  font-size: 11px;
+  font-size: 12px;
 }
 .stats-table tbody tr:last-child th,
 .stats-table tbody tr:last-child td {
@@ -600,13 +623,8 @@ pre {
   color: var(--ink-3);
   font-weight: 400;
 }
-.table-note {
-  margin: 0;
-  padding: 8px 16px 14px;
-  border-top: 1px solid var(--border);
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--ink-3);
+.summary-card {
+  padding-bottom: 4px;
 }
 
 /* ---------- 탭·차트 ---------- */
@@ -638,7 +656,7 @@ pre {
   color: var(--ink);
 }
 .tablist [role="tab"][aria-selected="true"] {
-  color: var(--ink);
+  color: var(--accent);
 }
 .tablist [role="tab"][aria-selected="true"]::after {
   content: "";
@@ -647,7 +665,7 @@ pre {
   right: 8px;
   bottom: -1px;
   height: 2px;
-  background: var(--ink);
+  background: var(--accent);
   border-radius: 2px;
 }
 .tablist [role="tab"]:focus-visible {
@@ -676,12 +694,6 @@ pre {
 .panel-title strong {
   color: var(--ink);
   font-weight: 700;
-}
-.panel-note {
-  margin: 4px 0 0;
-  font-size: 12px;
-  color: var(--ink-3);
-  flex: none;
 }
 
 .chart-box {
@@ -789,19 +801,31 @@ pre {
   color: var(--ink-3);
   font-size: 14px;
 }
-.contact {
-  margin-top: 40px;
-  font-size: 14px;
-  color: var(--ink-2);
-}
-.contact h2 {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-.contact p {
+.contact-name {
   margin: 0;
+  padding: 18px 22px 4px;
+  font-weight: 650;
+}
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 22px 10px;
+}
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.contact-list li:last-child {
+  border-bottom: 0;
+}
+.contact-kind {
+  width: 80px;
+  flex: none;
+  font-size: 13px;
+  color: var(--ink-3);
 }
 
 /* ---------- 다운로드 ---------- */
@@ -1051,6 +1075,15 @@ pre {
   .home-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  .controls-row {
+    flex-direction: row;
+  }
+  .controls-row .control-group {
+    flex: 1;
+  }
+  .period-row {
+    flex-direction: row;
+  }
   .chart-box {
     height: 360px;
   }
@@ -1085,6 +1118,7 @@ pre {
     padding: 0 16px;
   }
   .header-inner {
+    display: flex;
     flex-wrap: wrap;
     gap: 0 12px;
     height: auto;
@@ -1096,8 +1130,10 @@ pre {
   .site-nav {
     order: 3;
     flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0;
     margin: 6px -16px 0;
-    padding: 0 10px;
+    padding: 0 8px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -1105,12 +1141,14 @@ pre {
     display: none;
   }
   .site-nav a {
-    padding: 10px 10px 12px;
+    padding: 10px 5px 12px;
+    font-size: 13.5px;
+    letter-spacing: -0.01em;
   }
   .site-nav a[aria-current="page"]::after {
     bottom: 0;
-    left: 10px;
-    right: 10px;
+    left: 5px;
+    right: 5px;
   }
   .page {
     padding-top: 24px;
@@ -1122,12 +1160,8 @@ pre {
   .home-side {
     gap: 12px;
   }
-  .factor-segmented {
-    flex-wrap: nowrap;
-  }
-  .factor-segmented label {
-    padding: 0 4px;
-    font-size: 13px;
+  .stats-table {
+    font-size: 13.5px;
   }
   .stats-table th,
   .stats-table td {
@@ -1137,6 +1171,11 @@ pre {
     width: 70px;
     padding-left: 14px;
   }
+  .stats-table th[scope="row"] .unit {
+    display: block;
+    margin-left: 0;
+    font-size: 11px;
+  }
   .stats-table th:last-child,
   .stats-table td:last-child {
     padding-right: 14px;
@@ -1144,8 +1183,7 @@ pre {
   .tab-panel {
     padding: 10px 6px 8px;
   }
-  .panel-head,
-  .panel-note {
+  .panel-head {
     padding: 0 8px;
   }
   .chart-box {

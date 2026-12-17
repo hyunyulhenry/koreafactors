@@ -164,6 +164,12 @@ function renderCumulative(series) {
     ...layout.xaxis,
     type: "date",
     range: start && end ? [start, end] : undefined,
+    hoverformat: state.frequency === "monthly" ? "%Y-%m" : "%Y-%m-%d",
+    // 눈금은 yyyy-mm. 한 달보다 좁게 확대해 눈금 간격이 하루·주 단위가 되면 같은 월 라벨이 겹치므로 일자까지 쓴다.
+    tickformatstops: [
+      { dtickrange: [null, "M1"], value: "%Y-%m-%d" },
+      { dtickrange: ["M1", null], value: "%Y-%m" },
+    ],
     showspikes: true,
     spikemode: "across",
     spikesnap: "cursor",
@@ -184,7 +190,7 @@ function renderCumulative(series) {
         line: { color: c.series, width: 2 },
         customdata: custom,
         hovertemplate:
-          "<b>%{x|%Y-%m-%d}</b><br>수익률 %{customdata[0]}<br>로그수익률 %{customdata[1]}<br>누적 로그수익률 %{customdata[2]}<extra></extra>",
+          `<b>%{x|${state.frequency === "monthly" ? "%Y-%m" : "%Y-%m-%d"}}</b><br>수익률 %{customdata[0]}<br>로그수익률 %{customdata[1]}<br>누적 로그수익률 %{customdata[2]}<extra></extra>`,
       },
     ],
     layout,
@@ -347,7 +353,7 @@ function renderStatsTable(monthlySeries) {
 
   const last = dates.length ? dates[dates.length - 1] : null;
   const title = `${state.factor} · ${WEIGHT_LABEL[effectiveWeight()]}`;
-  $("#stats-sub").textContent = last ? `${title} · ${last}까지` : `${title} · 데이터 없음`;
+  $("#stats-sub").textContent = last ? `${title} · 월별 수익률 기준 · ${last}까지` : `${title} · 데이터 없음`;
   $("#stats-caption").textContent = `${title} 성과 요약 (월별 수익률 기준)`;
 }
 

@@ -7,10 +7,11 @@
 
 ```text
 site/                      정적 사이트 루트 (배포 대상 폴더)
-  index.html               팩터 수익률 (홈: 조회 조건, 성과 요약 표, 누적·연도별·5분위 차트)
+  index.html               팩터 수익률 (홈: 조회 조건, 누적·연도별·5분위 차트, 성과 요약 표)
   downloads.html           데이터 다운로드 (파일 목록·크기·받기 링크)
   methodology.html         방법론
-  updates.html             업데이트 내역, 문의
+  updates.html             업데이트 내역
+  contact.html             문의
   assets/styles.css        공통 스타일 (라이트/다크, 반응형)
   assets/js/config.js      데이터 주소·다운로드 형식 — 여기 한 곳에서만 바꾼다
   assets/js/data.js        parquet 읽기·캐시 (hyparquet + fzstd)
