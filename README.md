@@ -30,8 +30,8 @@ site/                      정적 사이트 루트 (배포 대상 폴더)
 저장소는 사이트 도메인에서 오는 `GET`·`HEAD` 요청에 CORS 를 허용해야 한다.
 
 - 차트: 항상 parquet 를 읽는다 — `ff/returns_{monthly,daily}.parquet`, `ff/quintile_returns_{monthly,daily}.parquet`.
-- 다운로드 화면: `DOWNLOAD_FORMAT`(지금 `"csv"`) 형식의 파일 8개를 링크한다 — `returns_*`, `portfolio_returns_*`,
-  `quintile_returns_*`(각 monthly·daily), `stats_monthly`, `metadata`. parquet 만 올리게 되면 `"parquet"` 로 바꾼다.
+- 다운로드 화면: `DOWNLOAD_FORMAT`(지금 `"csv"`) 형식의 파일 7개를 링크한다 — `returns_*`, `portfolio_returns_*`,
+  `quintile_returns_*`(각 monthly·daily), `stats_monthly`. parquet 만 올리게 되면 `"parquet"` 로 바꾼다.
 
 ## 로컬 실행
 

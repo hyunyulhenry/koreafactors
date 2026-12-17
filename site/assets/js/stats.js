@@ -56,60 +56,31 @@ export function windowStats(monthlyRets) {
   });
 }
 
-// 일별 수익률로 4개 기간 통계. 연율화는 252일 가정 대신 실제 관측 수와 실제 경과 연수로 한다
-// (1998년까지 토요일 거래가 있어 연간 거래일 수가 해마다 다르다).
-//   경과 연수 = (마지막 관측일 - 기준일) / 365.25
-//   기준일    = 구간 첫 수익률 바로 앞 관측일(월별에서 n개월 = n/12년으로 세는 것과 같은 방식).
-//               전체 구간의 첫 수익률은 앞 관측일이 없으므로 평균 관측 간격만큼 앞으로 잡는다.
-//   연 기간 수 = 관측 수 / 경과 연수
-// 최근 1·5·10년은 달력 기준: 마지막 관측일에서 12·60·120개월 전 날짜의 다음 날부터. 그 날짜 이전 관측이 없으면 null.
-export function dailyWindowStats(dates, rets) {
-  const n = dates.length;
-  const last = n ? dates[n - 1] : null;
+// 일별 수익률로 4개 기간 통계. 구간과 경과 연수를 월별 통계와 같게 맞춘다.
+//   구간      = 월별 구간(마지막 n개월, 진행 중인 마지막 달도 1개월로 셈)의 첫 달 1일 이후 일별 관측 전부
+//   경과 연수 = n / 12 (월별과 같은 규칙. 그래서 시장 수익률 RM 의 연율 수익률은 월별과 같다)
+//   연 기간 수 = 일별 관측 수 / 경과 연수   (252일 같은 고정값을 쓰지 않는다 — 1998년까지는 토요일 거래가 있었다)
+// 월별 관측 수가 n 보다 적으면 null.
+export function dailyWindowStats(dates, rets, monthlyDates) {
+  const m = monthlyDates.length;
   return STAT_WINDOWS.map((w) => {
-    if (!n) return { ...w, stats: null, startDate: null };
-    let from = 0;
-    if (w.months != null) {
-      const cutoff = shiftMonths(last, -w.months);
-      if (dates[0] > cutoff) return { ...w, stats: null, startDate: null };
-      from = upperBound(dates, cutoff);
-    }
-    const count = n - from;
-    if (count === 0) return { ...w, stats: null, startDate: null };
-    const base =
-      from > 0
-        ? dayNumber(dates[from - 1])
-        : count > 1
-          ? dayNumber(dates[0]) - (dayNumber(last) - dayNumber(dates[0])) / (count - 1)
-          : null;
-    if (base == null) return { ...w, stats: null, startDate: dates[from] };
-    const years = (dayNumber(last) - base) / 365.25;
-    return { ...w, stats: performanceStats(rets.slice(from), count / years), startDate: dates[from] };
+    const months = w.months ?? m;
+    if (m === 0 || m < months) return { ...w, stats: null, startDate: null };
+    const firstDay = `${monthlyDates[m - months].slice(0, 7)}-01`;
+    const from = lowerBound(dates, firstDay);
+    if (from >= dates.length) return { ...w, stats: null, startDate: null };
+    const window = rets.slice(from);
+    return { ...w, stats: performanceStats(window, window.length / (months / 12)), startDate: dates[from] };
   });
 }
 
-// "YYYY-MM-DD" 에 달 수를 더한다. 없는 날(예: 2월 30일)은 그 달 말일로 맞춘다(pandas DateOffset 과 같음).
-function shiftMonths(isoDate, months) {
-  const [y, m, d] = isoDate.split("-").map(Number);
-  const total = y * 12 + (m - 1) + months;
-  const ny = Math.floor(total / 12);
-  const nm = total - ny * 12;
-  const lastDay = new Date(Date.UTC(ny, nm + 1, 0)).getUTCDate();
-  return `${String(ny).padStart(4, "0")}-${String(nm + 1).padStart(2, "0")}-${String(Math.min(d, lastDay)).padStart(2, "0")}`;
-}
-
-function dayNumber(isoDate) {
-  const [y, m, d] = isoDate.split("-").map(Number);
-  return Date.UTC(y, m - 1, d) / 86400000;
-}
-
-// 정렬된 날짜 문자열 배열에서 value 보다 큰 첫 위치.
-function upperBound(sorted, value) {
+// 정렬된 날짜 문자열 배열에서 value 이상인 첫 위치.
+function lowerBound(sorted, value) {
   let lo = 0;
   let hi = sorted.length;
   while (lo < hi) {
     const mid = (lo + hi) >> 1;
-    if (sorted[mid] <= value) lo = mid + 1;
+    if (sorted[mid] < value) lo = mid + 1;
     else hi = mid;
   }
   return lo;

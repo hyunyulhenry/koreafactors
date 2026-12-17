@@ -27,7 +27,6 @@ const FILES = [
   "quintile_returns_monthly",
   "quintile_returns_daily",
   "stats_monthly",
-  "metadata",
 ];
 
 const urlsFor = (ext) => Object.fromEntries(FILES.map((name) => [name, `${DATA_BASE_URL}/ff/${name}.${ext}`]));
