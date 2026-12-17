@@ -229,13 +229,13 @@ function renderCumulative(series) {
   layout.xaxis.anchor = "y2";
   layout.yaxis = {
     ...layout.yaxis,
-    domain: [0.28, 1],
+    domain: [0.3, 1],
     title: { ...layout.yaxis.title, text: "누적 로그수익률" },
     tickformat: ".2f",
   };
   layout.yaxis2 = {
     ...layout.yaxis,
-    domain: [0, 0.235],
+    domain: [0, 0.26],
     anchor: "x",
     title: { ...layout.yaxis.title, text: "낙폭" },
     tickformat: ".0%",
@@ -243,6 +243,27 @@ function renderCumulative(series) {
     rangemode: "tozero",
   };
   const dd = drawdownSeries(values);
+  // 최대낙폭 지점에 표시하고, 곡선이 바닥에 붙지 않도록 아래 여유를 둔다.
+  let low = 0;
+  dd.forEach((v, i) => {
+    if (v < dd[low]) low = i;
+  });
+  layout.yaxis2.range = [Math.min(dd[low] * 1.3, -0.05), 0];
+  const nearEnd = low > dd.length / 2;
+  layout.annotations = [
+    {
+      x: dates[low],
+      y: dd[low],
+      xref: "x",
+      yref: "y2",
+      text: `최대낙폭 ${fmtPct(dd[low], 1)}`,
+      showarrow: false,
+      xanchor: nearEnd ? "right" : "left",
+      xshift: nearEnd ? -8 : 8,
+      yanchor: "middle",
+      font: { size: 12, color: c.ink2 },
+    },
+  ];
   layout.hovermode = "x";
   const drawn = Plotly.react(
     "chart-cum",
@@ -252,7 +273,7 @@ function renderCumulative(series) {
         mode: "lines",
         x: dates,
         y: cum,
-        line: { color: c.series, width: 2 },
+        line: { color: c.series, width: 1.75 },
         customdata: custom,
         hovertemplate:
           `<b>%{x|${state.frequency === "monthly" ? "%Y-%m" : "%Y-%m-%d"}}</b><br>수익률 %{customdata[0]}<br>로그수익률 %{customdata[1]}<br>누적 로그수익률 %{customdata[2]}<extra></extra>`,
@@ -263,10 +284,19 @@ function renderCumulative(series) {
         x: dates,
         y: dd,
         yaxis: "y2",
-        line: { color: c.neg, width: 1.5 },
+        line: { color: c.neg, width: 1.25 },
         fill: "tozeroy",
-        fillcolor: c.neg + "33",
+        fillcolor: c.neg + "26",
         hovertemplate: "낙폭 %{y:.1%}<extra></extra>",
+      },
+      {
+        type: "scatter",
+        mode: "markers",
+        x: [dates[low]],
+        y: [dd[low]],
+        yaxis: "y2",
+        marker: { color: c.neg, size: 7, line: { color: c.surface, width: 1.5 } },
+        hoverinfo: "skip",
       },
     ],
     layout,
