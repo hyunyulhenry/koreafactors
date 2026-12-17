@@ -930,7 +930,7 @@ pre {
   line-height: 1.5;
   border-bottom: 1px solid var(--border);
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
 }
 .file-table thead th {
   font-size: var(--fs-xs);
@@ -953,12 +953,7 @@ pre {
 /* 파일 이름과 설명을 한 줄에 둔다(좁으면 설명이 아래로 내려간다) */
 .file-table .file-name,
 .file-table .file-desc {
-  display: inline-block;
-  margin-right: 10px;
-  vertical-align: baseline;
-}
-.file-table .file-desc {
-  color: var(--ink-2);
+  color: var(--ink);
 }
 .file-table .cols {
   margin-top: 2px;

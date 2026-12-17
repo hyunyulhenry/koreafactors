@@ -7,8 +7,6 @@ document.querySelectorAll("[data-format-label]").forEach((el) => (el.textContent
 for (const row of document.querySelectorAll("tr[data-dataset]")) {
   const url = DOWNLOADS[row.dataset.dataset];
   const fileName = url.split("/").pop();
-  const nameEl = row.querySelector("[data-file-name]");
-  nameEl.textContent = `ff/${fileName}`;
   const link = row.querySelector("[data-href]");
   link.href = url;
   link.setAttribute("download", fileName);
