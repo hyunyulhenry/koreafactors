@@ -94,6 +94,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
+  scrollbar-gutter: stable; /* 스크롤바 유무에 따라 화면 폭이 달라지지 않게 */
 }
 
 body {
