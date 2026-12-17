@@ -563,6 +563,36 @@ pre {
   background: var(--seg-checked-bg);
 }
 
+.control-note {
+  margin: 6px 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+/* 선택한 팩터의 한 줄 설명 */
+.factor-note {
+  padding: 10px 16px 11px;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+.factor-note p {
+  margin: 0;
+}
+.factor-note-title {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+.factor-note .factor-note-desc {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+.factor-note a {
+  display: inline-block;
+  margin-top: 6px;
+}
+
 /* ---------- 성과 요약 표 ---------- */
 
 /* 표 크기는 변수로 둔다. 홈 한 화면 배치에서는 행 여백만 화면 높이에 비례시킨다 */
@@ -655,6 +685,14 @@ pre {
 .summary-card {
   padding-bottom: 4px;
 }
+@media (min-width: 1200px) {
+  .stats-table th:first-child {
+    width: auto;
+  }
+  .stats-table thead th[data-window] {
+    width: 148px;
+  }
+}
 
 /* ---------- 탭·차트 ---------- */
 
@@ -665,7 +703,7 @@ pre {
   display: flex;
   gap: 4px;
   padding: 0 12px;
-  border-bottom: 1px solid var(--border);
+  box-shadow: inset 0 -1px 0 var(--border);
   overflow-x: auto;
   flex: none;
 }
@@ -692,7 +730,7 @@ pre {
   position: absolute;
   left: 8px;
   right: 8px;
-  bottom: -1px;
+  bottom: 0;
   height: 2px;
   background: var(--accent);
   border-radius: 2px;
@@ -859,9 +897,32 @@ pre {
 
 /* ---------- 다운로드 ---------- */
 
+.code-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 20px 0;
+  padding: 6px 6px 6px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.code-line code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: var(--fs-xs);
+  color: var(--ink);
+}
+.code-line .button {
+  flex: none;
+}
+
+/* 좌우 여백은 칸이 갖는다(카드 제목과 같은 20px). 분류 행 배경은 카드 끝까지 간다 */
 .table-wrap {
   overflow-x: auto;
-  padding: 8px 8px 10px;
+  padding: 8px 0 6px;
 }
 .file-table {
   width: 100%;
@@ -870,7 +931,8 @@ pre {
 }
 .file-table th,
 .file-table td {
-  padding: 13px 16px;
+  padding: 8px 20px;
+  line-height: 1.5;
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
@@ -893,14 +955,22 @@ pre {
   color: var(--ink);
   white-space: nowrap;
 }
+/* 파일 이름과 설명을 한 줄에 둔다(좁으면 설명이 아래로 내려간다) */
+.file-table .file-name,
+.file-table .file-desc {
+  display: inline-block;
+  margin-right: 10px;
+  vertical-align: baseline;
+}
 .file-table .file-desc {
   color: var(--ink-2);
-  margin-top: 2px;
 }
 .file-table .cols {
+  margin-top: 2px;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  color: var(--ink-2);
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
 }
 .file-table .size {
   font-variant-numeric: tabular-nums;
@@ -910,8 +980,26 @@ pre {
 }
 .file-table .action {
   text-align: right;
+  vertical-align: middle;
 }
-.group-row th {
+.file-table .size {
+  vertical-align: middle;
+}
+.file-table .action .button {
+  min-height: 36px;
+  padding: 0 16px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.file-table .action .button:hover {
+  background: var(--ink);
+  color: var(--bg);
+  opacity: 0.85;
+}
+.file-table .group-row th {
+  padding-top: 7px;
+  padding-bottom: 7px;
   background: var(--surface-2);
   font-size: var(--fs-sm);
   font-weight: 700;
@@ -955,6 +1043,11 @@ pre {
   color: var(--ink);
   border-left-color: var(--border-strong);
 }
+.toc a[aria-current] {
+  color: var(--ink);
+  font-weight: 650;
+  border-left-color: var(--ink);
+}
 
 .prose {
   max-width: 780px;
@@ -964,11 +1057,14 @@ pre {
 .prose h2 {
   font-size: var(--fs-lg);
   font-weight: 720;
-  margin: 48px 0 14px;
-  padding-top: 8px;
+  margin: 40px 0 14px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
 }
 .prose h2:first-child {
   margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 .prose p {
   margin: 0 0 14px;
@@ -1137,6 +1233,9 @@ pre {
     padding: 4px 12px;
     margin: 0;
   }
+  .toc a[aria-current] {
+    border-color: var(--ink);
+  }
 }
 
 @media (max-width: 720px) {
@@ -1204,6 +1303,9 @@ pre {
     width: 70px;
     padding-left: 14px;
   }
+  .stats-table .th-sub-tilde {
+    display: none;
+  }
   .stats-table th[scope="row"] .unit {
     display: block;
     margin-left: 0;
@@ -1221,6 +1323,11 @@ pre {
   }
   .chart-box {
     height: 320px;
+  }
+  /* 16px 미만이면 iOS 가 입력 시 화면을 확대한다 */
+  .date-input {
+    height: 40px;
+    font-size: 16px;
   }
   .updates-list {
     padding: 4px 16px;
@@ -1251,6 +1358,37 @@ pre {
   .file-table th {
     border: 0;
     padding: 3px 16px;
+  }
+  .file-table tr.group-row {
+    padding: 0;
+  }
+  .card-head {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .code-line {
+    margin: 10px 16px 0;
+  }
+  .file-table .action .button {
+    min-height: 44px;
+    padding: 0 20px;
+  }
+  /* 팩터 정의: 카드 8개 대신 구분선 목록 */
+  .factor-def {
+    margin: 0;
+    padding: 12px 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    background: none;
+  }
+  .factor-def h3 {
+    margin-bottom: 2px;
+  }
+  .factor-def pre {
+    margin-top: 8px;
+    padding: 8px 12px;
+    font-size: var(--fs-xs);
   }
   .file-table .size,
   .file-table .action {

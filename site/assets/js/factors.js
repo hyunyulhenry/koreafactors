@@ -2,14 +2,15 @@
 import { FREQUENCY_META, getSeries, loadQuintiles, loadReturns } from "./data.js";
 import { annualReturns, arithmeticStats, cumulativeLog, dailyWindowStats, windowStats } from "./stats.js";
 
+// desc 는 methodology.html '팩터별 계산' 의 정의 첫 문장 그대로다. 그쪽을 고치면 여기도 같이 고친다.
 const FACTORS = [
-  { code: "RM", name: "시장 수익률(코스피)" },
-  { code: "RMRF", name: "시장 초과수익률" },
-  { code: "SMB", name: "사이즈" },
-  { code: "HML", name: "가치" },
-  { code: "MOM", name: "모멘텀" },
-  { code: "RMW", name: "수익성" },
-  { code: "CMA", name: "투자" },
+  { code: "RM", name: "시장 수익률(코스피)", desc: "전체 투자 가능 시장 포트폴리오 수익률로써, 코스피 수익률을 사용한다." },
+  { code: "RMRF", name: "시장 초과수익률", desc: "시장 포트폴리오 수익률에서 무위험수익률을 차감한 시장 초과수익률이다." },
+  { code: "SMB", name: "사이즈", desc: "소형주 포트폴리오 평균 수익률에서 대형주 포트폴리오 평균 수익률을 차감한다." },
+  { code: "HML", name: "가치", desc: "장부가치/시가총액이 높은 가치주 포트폴리오 평균에서 낮은 성장주 포트폴리오 평균을 차감한다." },
+  { code: "MOM", name: "모멘텀", desc: "과거 수익률이 높은 Winner 포트폴리오 평균에서 낮은 Loser 포트폴리오 평균을 차감한다." },
+  { code: "RMW", name: "수익성", desc: "영업수익성이 높은 Robust 포트폴리오 평균에서 낮은 Weak 포트폴리오 평균을 차감한다." },
+  { code: "CMA", name: "투자", desc: "총자산 증가율이 낮은 Conservative 포트폴리오 평균에서 높은 Aggressive 포트폴리오 평균을 차감한다." },
 ];
 const MARKET_WEIGHT_ONLY = new Set(["RM", "RMRF"]);
 const BUCKETS = ["Q1", "Q2", "Q3", "Q4", "Q5"];
@@ -135,6 +136,10 @@ const PLOT_CONFIG = {
   modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"],
   locale: "ko",
 };
+// 좁은 화면에서는 도구 모음이 차트를 가리므로 숨긴다. 폭이 경계를 넘으면 다시 그리면서 반영된다.
+function plotConfig() {
+  return { ...PLOT_CONFIG, displayModeBar: isNarrow() ? false : "hover" };
+}
 
 function setChartState(chartId, stateName, message) {
   const box = document.getElementById(chartId).closest(".chart-box");
@@ -193,9 +198,11 @@ function renderCumulative(series) {
     range: start && end ? [start, end] : undefined,
     hoverformat: state.frequency === "monthly" ? "%Y-%m" : "%Y-%m-%d",
     // 눈금은 yyyy-mm. 한 달보다 좁게 확대해 눈금 간격이 하루·주 단위가 되면 같은 월 라벨이 겹치므로 일자까지 쓴다.
+    // 눈금 간격이 1년 이상이면(긴 구간) 연도만 쓴다.
     tickformatstops: [
       { dtickrange: [null, "M1"], value: "%Y-%m-%d" },
-      { dtickrange: ["M1", null], value: "%Y-%m" },
+      { dtickrange: ["M1", "M6"], value: "%Y-%m" },
+      { dtickrange: ["M12", null], value: "%Y" },
     ],
     showspikes: true,
     spikemode: "across",
@@ -221,7 +228,7 @@ function renderCumulative(series) {
       },
     ],
     layout,
-    PLOT_CONFIG,
+    plotConfig(),
   );
   setChartState("chart-cum", "ready");
   return drawn;
@@ -237,7 +244,13 @@ function renderAnnual(series) {
   }
   const c = chartColors();
   const layout = baseLayout(c);
-  layout.xaxis = { ...layout.xaxis, type: "category", showgrid: false, tickangle: rows.length > 16 ? -45 : 0 };
+  layout.xaxis = { ...layout.xaxis, type: "category", showgrid: false, tickangle: 0 };
+  // 연도가 많으면 5년 간격(…0·…5년)으로만 라벨을 단다.
+  if (rows.length > 16) {
+    layout.xaxis.tickmode = "linear";
+    layout.xaxis.tick0 = Math.max(0, rows.findIndex((r) => Number(r.year) % 5 === 0));
+    layout.xaxis.dtick = 5;
+  }
   layout.yaxis = { ...layout.yaxis, title: { ...layout.yaxis.title, text: "연간 수익률" }, tickformat: ".0%", zeroline: true };
   layout.bargap = 0.22;
   layout.barcornerradius = 3;
@@ -255,7 +268,7 @@ function renderAnnual(series) {
       },
     ],
     layout,
-    PLOT_CONFIG,
+    plotConfig(),
   );
   setChartState("chart-annual", "ready");
   return drawn;
@@ -321,7 +334,7 @@ function renderQuantile(rows) {
       },
     ],
     layout,
-    PLOT_CONFIG,
+    plotConfig(),
   );
   setChartState("chart-quantile", "ready");
   return drawn;
@@ -379,7 +392,14 @@ function renderStatsTable(series) {
       continue;
     }
     const startDate = daily ? result.startDate : dates[result.months == null ? 0 : Math.max(0, dates.length - result.months)];
-    sub.textContent = result.stats ? `${startDate.slice(0, 7)}~` : "기간 부족";
+    sub.textContent = result.stats ? startDate.slice(0, 7) : "기간 부족";
+    if (result.stats) {
+      // 물결표는 좁은 화면에서 숨겨 옆 칸과 붙지 않게 한다(styles.css).
+      const tilde = document.createElement("span");
+      tilde.className = "th-sub-tilde";
+      tilde.textContent = "~";
+      sub.append(tilde);
+    }
   }
 
   const last = dates.length ? dates[dates.length - 1] : null;
@@ -426,6 +446,18 @@ function selectionTitle(series) {
   return parts.join(" · ");
 }
 
+const CHART_LABEL = { cum: "누적 로그수익률 선 차트", annual: "연도별 수익률 막대 차트", quantile: "5분위 포트폴리오 막대 차트" };
+
+// 패널 제목과 차트의 대체 텍스트에 선택한 팩터·기간을 반영한다.
+function syncSelectionText() {
+  const html = selectionTitle(current.series);
+  $$("[data-selection-title]").forEach((el) => (el.innerHTML = html));
+  const text = html.replace(/<[^>]+>/g, "");
+  for (const [tab, label] of Object.entries(CHART_LABEL)) {
+    document.getElementById(`chart-${tab}`).setAttribute("aria-label", `${label}: ${text}`);
+  }
+}
+
 // ---------- 렌더링 흐름 ----------
 
 let current = { series: null };
@@ -447,7 +479,7 @@ async function refresh({ keepDates = true } = {}) {
     syncDateBounds(current.series);
     renderStatsTable(current.series);
     $("#stats-table").removeAttribute("aria-busy");
-    $$("[data-selection-title]").forEach((el) => (el.innerHTML = selectionTitle(current.series)));
+    syncSelectionText();
     prepReveal(activeChart);
     await renderActiveTab(token);
     if (token === renderToken) playReveal(activeChart);
@@ -477,7 +509,7 @@ async function renderActiveTab(token = renderToken) {
 // 날짜만 바뀐 경우: 데이터는 그대로 두고 화면만 다시 그린다.
 function rerenderForDates() {
   if (!current.series) return;
-  $$("[data-selection-title]").forEach((el) => (el.innerHTML = selectionTitle(current.series)));
+  syncSelectionText();
   renderActiveTab().catch((error) => {
     console.error(error);
     setChartState(`chart-${state.tab}`, "error", "데이터를 불러오지 못했습니다.");
@@ -513,6 +545,16 @@ function syncWeightControls() {
   ew.disabled = marketOnly;
   $(`#weight-${effectiveWeight()}`).checked = true;
   ew.nextElementSibling.title = marketOnly ? "시장 팩터는 가치가중만 제공합니다" : "";
+  $("#weight-note").hidden = !marketOnly;
+  if (marketOnly) ew.setAttribute("aria-describedby", "weight-note");
+  else ew.removeAttribute("aria-describedby");
+}
+
+function syncFactorNote() {
+  const f = FACTORS.find((x) => x.code === state.factor);
+  $("#factor-note-title").textContent = `${f.code} · ${f.name}`;
+  $("#factor-note-desc").textContent = f.desc;
+  $("#factor-note-link").href = `methodology.html#f-${f.code.toLowerCase()}`;
 }
 
 function selectTab(tab, focus = false) {
@@ -527,7 +569,7 @@ function selectTab(tab, focus = false) {
   if (!current.series) return;
   const chartId = `chart-${tab}`;
   prepReveal(chartId);
-  $$("[data-selection-title]").forEach((el) => (el.innerHTML = selectionTitle(current.series)));
+  syncSelectionText();
   renderActiveTab()
     .then(() => playReveal(chartId))
     .catch((error) => {
@@ -541,6 +583,7 @@ function bindEvents() {
   $("#factor-group").addEventListener("change", (event) => {
     state.factor = event.target.value;
     syncWeightControls();
+    syncFactorNote();
     refresh();
   });
   $$('input[name="frequency"]').forEach((input) =>
@@ -653,6 +696,7 @@ function bindPlotRange() {
 
 buildFactorControls();
 syncWeightControls();
+syncFactorNote();
 bindEvents();
 bindPlotRange();
 syncPresetButtons();

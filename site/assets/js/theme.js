@@ -18,7 +18,6 @@
     var btn = document.querySelector("[data-theme-toggle]");
     if (btn) {
       var dark = theme === "dark";
-      btn.setAttribute("aria-pressed", dark ? "true" : "false");
       btn.setAttribute("aria-label", dark ? "라이트 모드로 전환" : "다크 모드로 전환");
       btn.setAttribute("title", dark ? "라이트 모드로 전환" : "다크 모드로 전환");
     }

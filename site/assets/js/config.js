@@ -1,6 +1,6 @@
 // 데이터 주소 설정 — 사이트가 읽고 내려주는 모든 파일 주소는 이 파일 한 곳에서만 정한다.
 //
-// 운영: PRODUCTION_DATA_BASE_URL 을 실제 공개 저장소(R2 등) 주소로 바꾼다. 지금 값은 자리표시자다.
+// 운영: PRODUCTION_DATA_BASE_URL 은 Cloudflare R2 공개 저장소 주소다(downloads.html 의 예시 코드 주소도 같이 고친다).
 // 로컬 개발: localhost / 127.0.0.1 / Tailscale(100.x.x.x) 에서 열면 site/data (gitignore 된 링크)를 읽는다.
 
 const PRODUCTION_DATA_BASE_URL = "https://data.koreafactors.com";

@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kimchi Data Library</title>
+    <title>팩터 수익률 | Kimchi Data Library</title>
     <meta name="description" content="한국 주식시장 팩터의 누적·연도별·5분위 수익률과 성과 통계." />
     <link rel="canonical" href="https://www.koreafactors.com/factors.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kimchi Data Library" />
-    <meta property="og:title" content="Kimchi Data Library" />
+    <meta property="og:title" content="팩터 수익률 | Kimchi Data Library" />
     <meta property="og:description" content="한국 주식시장 팩터의 누적·연도별·5분위 수익률과 성과 통계." />
     <meta property="og:url" content="https://www.koreafactors.com/factors.html" />
     <meta property="og:image" content="https://www.koreafactors.com/assets/og.png" />
@@ -16,7 +16,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="ko_KR" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kimchi Data Library" />
+    <meta name="twitter:title" content="팩터 수익률 | Kimchi Data Library" />
     <meta name="twitter:description" content="한국 주식시장 팩터의 누적·연도별·5분위 수익률과 성과 통계." />
     <meta name="twitter:image" content="https://www.koreafactors.com/assets/og.png" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -71,6 +71,7 @@
                   <input type="radio" name="weight" id="weight-vw" value="vw" checked /><label for="weight-vw">가치가중</label>
                   <input type="radio" name="weight" id="weight-ew" value="ew" /><label for="weight-ew">동일가중</label>
                 </div>
+                <p class="control-note" id="weight-note" hidden>시장 팩터는 가치가중만 제공</p>
               </fieldset>
             </div>
             <fieldset class="control-group">
@@ -88,6 +89,11 @@
                 <button type="button" data-years="all">전체</button>
               </div>
             </fieldset>
+          </section>
+          <section class="card factor-note" aria-label="선택한 팩터 설명">
+            <p class="factor-note-title" id="factor-note-title"></p>
+            <p class="factor-note-desc" id="factor-note-desc"></p>
+            <a id="factor-note-link" href="methodology.html#factors">방법론 보기</a>
           </section>
         </aside>
         <div class="home-main">

@@ -29,3 +29,16 @@ for (const row of document.querySelectorAll("tr[data-dataset]")) {
     })
     .catch(() => {});
 }
+
+// 예시 코드 복사
+for (const btn of document.querySelectorAll("[data-copy]")) {
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).textContent);
+      btn.textContent = "복사됨";
+    } catch (e) {
+      btn.textContent = "복사 실패";
+    }
+    setTimeout(() => (btn.textContent = "복사"), 1500);
+  });
+}
