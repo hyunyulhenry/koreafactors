@@ -567,11 +567,11 @@ pre {
 
 /* 표 크기는 변수로 둔다. 홈 한 화면 배치에서는 행 여백만 화면 높이에 비례시킨다 */
 .summary-card {
-  --st-title: var(--fs-lg);
-  --st-sub: var(--fs-sm);
-  --st-font: var(--fs-lg);
-  --st-head: var(--fs-base);
-  --st-unit: var(--fs-sm);
+  --st-title: var(--fs-base);
+  --st-sub: var(--fs-xs);
+  --st-font: var(--fs-base);
+  --st-head: var(--fs-sm);
+  --st-unit: var(--fs-xs);
   --st-pad-y: 14px;
 }
 .summary-card .card-head {
@@ -1190,11 +1190,11 @@ pre {
     gap: 12px;
   }
   .summary-card {
-    --st-title: 16px;
-    --st-sub: 12.5px;
-    --st-font: 15px;
-    --st-head: 12.5px;
-    --st-unit: 11px;
+    --st-title: var(--fs-base);
+    --st-sub: var(--fs-xs);
+    --st-font: var(--fs-base);
+    --st-head: var(--fs-xs);
+    --st-unit: var(--fs-xs);
   }
   .stats-table th,
   .stats-table td {
