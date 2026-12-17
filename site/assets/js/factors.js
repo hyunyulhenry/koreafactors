@@ -1,6 +1,6 @@
 // 팩터 수익률 화면 — 기존 Shiny 대시보드(dashboard_server.py)의 동작을 브라우저에서 재현한다.
 import { FREQUENCY_META, getSeries, loadQuintiles, loadReturns } from "./data.js";
-import { annualReturns, arithmeticStats, cumulativeLog, windowStats } from "./stats.js";
+import { annualReturns, arithmeticStats, cumulativeLog, dailyWindowStats, windowStats } from "./stats.js";
 
 const FACTORS = [
   { code: "RM", name: "시장 수익률(코스피)" },
@@ -299,10 +299,11 @@ function renderQuantile(rows) {
 
 // ---------- 성과 요약 표 ----------
 
-function renderStatsTable(monthlySeries) {
-  const rets = monthlySeries.rets;
-  const dates = monthlySeries.dates;
-  const results = windowStats(rets);
+// 선택한 주기의 수익률로 계산한다. 월별은 마지막 12·60·120개 관측, 일별은 달력 기준 구간(stats.js).
+function renderStatsTable(series) {
+  const { dates, rets } = series;
+  const daily = state.frequency === "daily";
+  const results = daily ? dailyWindowStats(dates, rets) : windowStats(rets);
   const rowsSpec = [
     { label: "수익률", unit: "연율 %", get: (s) => s.annReturn, fmt: (v) => fmtNum(v * 100) },
     { label: "변동성", unit: "연율 %", get: (s) => s.annVol, fmt: (v) => fmtNum(v * 100) },
@@ -347,14 +348,15 @@ function renderStatsTable(monthlySeries) {
       sub.textContent = "";
       continue;
     }
-    const startIdx = result.months == null ? 0 : Math.max(0, dates.length - result.months);
-    sub.textContent = result.stats ? `${dates[startIdx].slice(0, 7)}~` : "기간 부족";
+    const startDate = daily ? result.startDate : dates[result.months == null ? 0 : Math.max(0, dates.length - result.months)];
+    sub.textContent = result.stats ? `${startDate.slice(0, 7)}~` : "기간 부족";
   }
 
   const last = dates.length ? dates[dates.length - 1] : null;
   const title = `${state.factor} · ${WEIGHT_LABEL[effectiveWeight()]}`;
-  $("#stats-sub").textContent = last ? `${title} · 월별 수익률 기준 · ${last}까지` : `${title} · 데이터 없음`;
-  $("#stats-caption").textContent = `${title} 성과 요약 (월별 수익률 기준)`;
+  const basis = `${FREQUENCY_META[state.frequency].label} 수익률 기준`;
+  $("#stats-sub").textContent = last ? `${title} · ${basis} · ${last}까지` : `${title} · 데이터 없음`;
+  $("#stats-caption").textContent = `${title} 성과 요약 (${basis})`;
 }
 
 // ---------- 날짜 컨트롤 ----------
@@ -396,7 +398,7 @@ function selectionTitle(series) {
 
 // ---------- 렌더링 흐름 ----------
 
-let current = { series: null, monthly: null, quintiles: null };
+let current = { series: null };
 
 async function refresh({ keepDates = true } = {}) {
   const token = ++renderToken;
@@ -408,17 +410,19 @@ async function refresh({ keepDates = true } = {}) {
   setChartState(activeChart, "loading", "불러오는 중…");
   try {
     const weight = effectiveWeight();
-    const [returns, monthly] = await Promise.all([loadReturns(state.frequency), loadReturns("monthly")]);
+    $("#stats-table").setAttribute("aria-busy", "true");
+    const returns = await loadReturns(state.frequency);
     if (token !== renderToken) return;
     current.series = getSeries(returns, state.factor, weight);
-    current.monthly = getSeries(monthly, state.factor, weight);
     syncDateBounds(current.series);
-    renderStatsTable(current.monthly);
+    renderStatsTable(current.series);
+    $("#stats-table").removeAttribute("aria-busy");
     $$("[data-selection-title]").forEach((el) => (el.innerHTML = selectionTitle(current.series)));
     await renderActiveTab(token);
   } catch (error) {
     if (token !== renderToken) return;
     console.error(error);
+    $("#stats-table").removeAttribute("aria-busy");
     setChartState(activeChart, "error", "데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.");
   }
 }

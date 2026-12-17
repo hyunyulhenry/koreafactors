@@ -7,39 +7,39 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   --bg: #ffffff;
-  --surface: #fcfdfe;
-  --surface-2: #f1f5f9;
-  --border: #d3dbe5;
-  --border-strong: #b7c2cf;
-  --ink: #10161c;
-  --ink-2: #3f4a57;
-  --ink-3: #5b6676;
-  --accent: #0e4a84;
-  --accent-hover: #0a3a69;
+  --surface: #fcfcfd;
+  --surface-2: #f5f6f7;
+  --border: #dcdfe4;
+  --border-strong: #c3c8cf;
+  --ink: #15171a;
+  --ink-2: #434850;
+  --ink-3: #5f6570;
+  --accent: #d42a1e;
+  --accent-hover: #b42318;
   --accent-ink: #ffffff;
-  --focus: #0e4a84;
+  --focus: #d42a1e;
   --danger-ink: #b42323;
   --flag-border: rgba(16, 24, 40, 0.18);
-  /* 선택 버튼: 틀은 흰 바탕, 선택된 칸만 옅은 파랑 채움 + 네이비 테두리·글자 */
+  /* 선택 버튼: 틀은 흰 바탕, 선택된 칸만 옅은 붉은 채움 + 붉은 테두리·글자 */
   --seg-bg: var(--surface);
-  --seg-checked-bg: #e6eef7;
+  --seg-checked-bg: #fef1ef;
   --seg-checked-ring: var(--accent);
   --seg-checked-ink: var(--accent);
 
   /* 차트 */
-  --chart-surface: #fcfdfe;
-  --chart-ink: #10161c;
-  --chart-ink-2: #566170;
-  --chart-grid: #e6ebf1;
-  --chart-axis: #b7c2cf;
-  --series-1: #0e4a84;
+  --chart-surface: #fcfcfd;
+  --chart-ink: #15171a;
+  --chart-ink-2: #5a606a;
+  --chart-grid: #eceef1;
+  --chart-axis: #c3c8cf;
+  --series-1: #d42a1e;
   --bar-pos: #d64545;
   --bar-neg: #2f6cab;
-  --q1: #8bb2dc;
-  --q2: #5d92c9;
-  --q3: #3474b6;
-  --q4: #1b5c9b;
-  --q5: #0e4a84;
+  --q1: #f09b8d;
+  --q2: #e8705f;
+  --q3: #d84536;
+  --q4: #b52b20;
+  --q5: #86190f;
 
   --radius-sm: 8px;
   --radius: 10px;
@@ -57,30 +57,30 @@
   --ink: #eceef1;
   --ink-2: #b6bcc5;
   --ink-3: #8f96a0;
-  --accent: #8ab8ea;
-  --accent-hover: #a9cbf0;
-  --accent-ink: #0b1626;
-  --focus: #8ab8ea;
+  --accent: #ff7a6e;
+  --accent-hover: #ff998f;
+  --accent-ink: #1a0b09;
+  --focus: #ff7a6e;
   --danger-ink: #f08a8a;
   --flag-border: rgba(255, 255, 255, 0.22);
   --seg-bg: var(--surface-2);
-  --seg-checked-bg: #172d45;
-  --seg-checked-ring: #5f95cf;
-  --seg-checked-ink: #d9e8f8;
+  --seg-checked-bg: #3a1714;
+  --seg-checked-ring: #e2574b;
+  --seg-checked-ink: #ffe2de;
 
   --chart-surface: #16181b;
   --chart-ink: #eceef1;
   --chart-ink-2: #9aa1ab;
   --chart-grid: #262a30;
   --chart-axis: #474d56;
-  --series-1: #6aa3e0;
+  --series-1: #ff7a6e;
   --bar-pos: #eb6263;
   --bar-neg: #4f8fd6;
-  --q1: #1f4f83;
-  --q2: #2c68a8;
-  --q3: #4683c6;
-  --q4: #74a6dc;
-  --q5: #a8c9ee;
+  --q1: #8c241b;
+  --q2: #b5342a;
+  --q3: #db4a3d;
+  --q4: #f27a6c;
+  --q5: #f9aa9f;
 }
 
 *,
@@ -289,7 +289,6 @@ pre {
 
 .page-head {
   margin-bottom: 24px;
-  max-width: 760px;
 }
 .page-head h1 {
   font-size: clamp(24px, 3vw, 30px);
@@ -297,8 +296,13 @@ pre {
 }
 .lede {
   margin: 10px 0 0;
+  max-width: 60em;
   font-size: 15.5px;
   color: var(--ink-2);
+  word-break: keep-all;
+}
+.nowrap {
+  white-space: nowrap;
 }
 
 .card {
@@ -395,8 +399,9 @@ pre {
     flex-direction: column;
     min-height: 0;
   }
-  .summary-card {
+  .home-main .summary-card {
     flex: none;
+    --st-pad-y: clamp(6px, 3.4vh - 17.5px, 16px);
   }
   .chart-card .tab-panel {
     flex: 1;
@@ -554,8 +559,23 @@ pre {
 
 /* ---------- 성과 요약 표 ---------- */
 
+/* 표 크기는 변수로 둔다. 홈 한 화면 배치에서는 행 여백만 화면 높이에 비례시킨다 */
+.summary-card {
+  --st-title: 19px;
+  --st-sub: 14px;
+  --st-font: 20px;
+  --st-head: 15px;
+  --st-unit: 14px;
+  --st-pad-y: 14px;
+}
 .summary-card .card-head {
-  padding: 14px 16px 0;
+  padding: 14px 24px 0;
+}
+.summary-card .card-head h2 {
+  font-size: var(--st-title);
+}
+.summary-card .card-sub {
+  font-size: var(--st-sub);
 }
 .stats-table {
   width: 100%;
@@ -563,25 +583,25 @@ pre {
   table-layout: fixed;
   margin-top: 6px;
   font-variant-numeric: tabular-nums;
-  font-size: 15px;
+  font-size: var(--st-font);
 }
 .stats-table th,
 .stats-table td {
-  padding: 10px 8px;
+  padding: var(--st-pad-y) 8px;
   border-bottom: 1px solid var(--border);
   text-align: right;
   white-space: nowrap;
 }
 .stats-table th:first-child {
-  width: 150px;
-  padding-left: 16px;
+  width: 26%;
+  padding-left: 24px;
 }
 .stats-table th:last-child,
 .stats-table td:last-child {
-  padding-right: 16px;
+  padding-right: 32px;
 }
 .stats-table thead th {
-  font-size: 13px;
+  font-size: var(--st-head);
   font-weight: 650;
   color: var(--ink-2);
   border-bottom: 1px solid var(--border-strong);
@@ -592,7 +612,7 @@ pre {
   display: block;
   font-weight: 500;
   color: var(--ink-3);
-  font-size: 11.5px;
+  font-size: var(--st-unit);
 }
 .stats-table th[scope="row"],
 .stats-table thead th:first-child {
@@ -604,10 +624,10 @@ pre {
   line-height: 1.3;
 }
 .stats-table th[scope="row"] .unit {
-  margin-left: 6px;
+  margin-left: 8px;
   font-weight: 450;
   color: var(--ink-3);
-  font-size: 12px;
+  font-size: var(--st-unit);
 }
 .stats-table tbody tr:last-child th,
 .stats-table tbody tr:last-child td {
@@ -618,6 +638,9 @@ pre {
 }
 .stats-table td {
   font-weight: 550;
+}
+.stats-table[aria-busy="true"] tbody {
+  opacity: 0.45;
 }
 .stats-table td.na {
   color: var(--ink-3);
@@ -1160,12 +1183,16 @@ pre {
   .home-side {
     gap: 12px;
   }
-  .stats-table {
-    font-size: 13.5px;
+  .summary-card {
+    --st-title: 16px;
+    --st-sub: 12.5px;
+    --st-font: 15px;
+    --st-head: 12.5px;
+    --st-unit: 11px;
   }
   .stats-table th,
   .stats-table td {
-    padding: 8px 4px;
+    padding: 9px 4px;
   }
   .stats-table th:first-child {
     width: 70px;

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>방법론 · Kimchi Data Library</title>
+    <title>Kimchi Data Library</title>
     <meta name="description" content="한국 주식시장 팩터의 구성 방법과 통계 정의." />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -166,9 +166,13 @@ AG = (전년도 총자산 - 전전년도 총자산) / 전전년도 총자산</co
           </section>
 
           <h2 id="stats">통계 계산</h2>
-          <p>팩터 수익률 화면의 성과 요약 표는 선택한 주기와 상관없이 <strong>월별 수익률</strong>로 브라우저에서 계산한다. 최근 1년·5년·10년은 마지막 관측월부터 거꾸로 12·60·120개월이고, 관측 월 수가 그보다 적으면 값을 비워 둔다. 마지막 달이 진행 중이면 그달 말일까지가 아니라 마지막 거래일까지의 수익률이 들어간다.</p>
-          <pre><code>수익률(연율)  = (∏(1 + r))^(12 / n) - 1
-변동성(연율)  = 표준편차(r, 표본) × √12
+          <p>팩터 수익률 화면의 성과 요약 표는 <strong>선택한 주기(월별·일별)의 수익률</strong>로 브라우저에서 계산한다. 마지막 달이 진행 중이면 그달 말일까지가 아니라 마지막 거래일까지의 수익률이 들어간다.</p>
+          <ul>
+            <li><strong>월별</strong>: 최근 1년·5년·10년은 마지막 관측월부터 거꾸로 12·60·120개월이고, 관측 월 수가 그보다 적으면 값을 비워 둔다. 경과 연수는 n / 12, 연 기간 수는 12다.</li>
+            <li><strong>일별</strong>: 최근 1년·5년·10년은 달력 기준으로, 마지막 관측일에서 12·60·120개월 전 날짜의 다음 날부터다. 그 날짜 이전 관측이 없으면 값을 비워 둔다. 1998년까지는 토요일에도 거래가 있어 연간 거래일 수가 해마다 다르므로, 252일 같은 고정값 대신 실제 관측 수와 실제 경과 연수로 연율화한다. 경과 연수 = (마지막 관측일 − 기준일) / 365.25 이고, 기준일은 구간 첫 수익률 바로 앞 관측일이다(전체 구간은 앞 관측일이 없으므로 평균 관측 간격만큼 앞으로 잡는다). 연 기간 수 = 관측 수 / 경과 연수.</li>
+          </ul>
+          <pre><code>수익률(연율)  = (∏(1 + r))^(1 / 경과 연수) - 1
+변동성(연율)  = 표준편차(r, 표본) × √(연 기간 수)
 샤프지수      = 수익률(연율) / 변동성(연율)
 MDD           = min( W_t / max(W_0..W_t) - 1 ),  W_0 = 1,  W_t = ∏(1 + r)</code></pre>
           <ul>
