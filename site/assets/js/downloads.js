@@ -10,5 +10,5 @@ for (const row of document.querySelectorAll("tr[data-dataset]")) {
   const link = row.querySelector("[data-href]");
   link.href = url;
   link.setAttribute("download", fileName);
-  link.setAttribute("aria-label", `ff/${fileName} 받기`);
+  link.setAttribute("aria-label", `ff/${fileName} 다운로드`);
 }

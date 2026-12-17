@@ -34,5 +34,5 @@ const urlsFor = (ext) => Object.fromEntries(FILES.map((name) => [name, `${DATA_B
 // 차트가 읽는 parquet
 export const DATASETS = urlsFor("parquet");
 
-// 다운로드 화면의 받기 링크
+// 다운로드 화면의 다운로드 링크
 export const DOWNLOADS = urlsFor(DOWNLOAD_FORMAT);
