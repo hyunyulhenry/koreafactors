@@ -1337,7 +1337,7 @@ body.landing-page {
 }
 
 .landing-text {
-  margin: 18px auto 0;
+  margin: 20px auto 0;
   max-width: 640px;
   font-size: var(--fs-base);
   line-height: 1.75;
@@ -1433,4 +1433,20 @@ body.landing-page {
     gap: 10px;
     margin-top: 28px;
   }
+}
+
+/* 소개 페이지: 제목과 겹치는 헤더 글자는 숨기고 깃발만 둔다 */
+.landing-page .brand > span:not(.brand-flag) {
+  display: none;
+}
+
+.landing-credit {
+  margin: 36px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.landing-credit a {
+  color: var(--ink-2);
 }
