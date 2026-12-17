@@ -7,12 +7,12 @@
 
 ```text
 site/                      정적 사이트 루트 (배포 대상 폴더)
-  index.html               소개 (제공 팩터, 업데이트 내역, 문의)
-  factors.html             팩터 수익률 (조회 조건, 성과 요약 표, 누적·연도별·5분위 차트, CSV)
-  downloads.html           데이터 다운로드 (parquet 파일 목록)
+  index.html               팩터 수익률 (홈: 조회 조건, 성과 요약 표, 누적·연도별·5분위 차트)
+  downloads.html           데이터 다운로드 (파일 목록·크기·받기 링크)
   methodology.html         방법론
+  updates.html             업데이트 내역, 문의
   assets/styles.css        공통 스타일 (라이트/다크, 반응형)
-  assets/js/config.js      데이터 주소 — 여기 한 곳에서만 바꾼다
+  assets/js/config.js      데이터 주소·다운로드 형식 — 여기 한 곳에서만 바꾼다
   assets/js/data.js        parquet 읽기·캐시 (hyparquet + fzstd)
   assets/js/stats.js       성과 통계 계산
   assets/js/factors.js     팩터 수익률 화면
@@ -24,12 +24,13 @@ site/                      정적 사이트 루트 (배포 대상 폴더)
 
 ## 데이터 주소
 
-`site/assets/js/config.js` 의 `PRODUCTION_DATA_BASE_URL` 아래 `ff/*.parquet` 를 읽는다.
+`site/assets/js/config.js` 의 `PRODUCTION_DATA_BASE_URL` 아래 `ff/` 폴더를 읽는다.
 지금 값(`https://data.koreafactors.com`)은 자리표시자다. 공개 저장소 주소가 정해지면 이 값만 바꾼다.
 저장소는 사이트 도메인에서 오는 `GET`·`HEAD` 요청에 CORS 를 허용해야 한다.
 
-필요한 파일: `ff/returns_{monthly,daily}.parquet`, `ff/portfolio_returns_{monthly,daily}.parquet`,
-`ff/quintile_returns_{monthly,daily}.parquet`, `ff/stats_monthly.parquet`, `ff/metadata.parquet`.
+- 차트: 항상 parquet 를 읽는다 — `ff/returns_{monthly,daily}.parquet`, `ff/quintile_returns_{monthly,daily}.parquet`.
+- 다운로드 화면: `DOWNLOAD_FORMAT`(지금 `"csv"`) 형식의 파일 8개를 링크한다 — `returns_*`, `portfolio_returns_*`,
+  `quintile_returns_*`(각 monthly·daily), `stats_monthly`, `metadata`. parquet 만 올리게 되면 `"parquet"` 로 바꾼다.
 
 ## 로컬 실행
 

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>방법론 · Kimchi Data Library</title>
-    <meta name="description" content="한국 시장 Fama-French 5팩터·모멘텀 팩터의 구성 방법." />
+    <meta name="description" content="한국 주식시장 팩터의 구성 방법과 통계 정의." />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link rel="stylesheet" href="assets/styles.css" />
@@ -13,16 +13,16 @@
   <body>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="9" width="3" height="5.5" rx="1"/><rect x="6.5" y="5.5" width="3" height="9" rx="1"/><rect x="11.5" y="1.5" width="3" height="13" rx="1"/></svg></span>
+      <div class="header-inner">
+        <a class="brand" href="./">
+          <svg class="brand-flag" viewBox="-36 -24 72 48" aria-hidden="true"><rect x="-36" y="-24" width="72" height="48" fill="#fff"/><g transform="rotate(-56.3099)"><circle r="12" fill="#cd2e3a"/><path fill="#0047a0" d="M0-12A6 6 0 0 0 0 0A6 6 0 0 1 0 12A12 12 0 0 1 0-12Z"/><path stroke="#000" stroke-width="2.6" d="M-6-28.1H6M-6-23.7H6M-6-19.3H6M-6 19.3H6M-6 23.7H6M-6 28.1H6"/><path stroke="#fff" stroke-width="2" d="M0 17.5V30"/></g><g transform="rotate(-123.6901)"><path stroke="#000" stroke-width="2.6" d="M-6-28.1H6M-6-23.7H6M-6-19.3H6M-6 19.3H6M-6 23.7H6M-6 28.1H6"/><path stroke="#fff" stroke-width="2" d="M0-25.5V-21.9M0 17.5V21.1M0 26.3V29.9"/></g></svg>
           <span>Kimchi Data Library</span>
         </a>
         <nav class="site-nav" aria-label="주 메뉴">
-          <a href="index.html">소개</a>
-          <a href="factors.html">팩터 수익률</a>
+          <a href="./">팩터 수익률</a>
           <a href="downloads.html">데이터 다운로드</a>
           <a href="methodology.html" aria-current="page">방법론</a>
+          <a href="updates.html">업데이트</a>
         </nav>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -33,7 +33,6 @@
 
     <main id="main" class="container page">
       <div class="page-head">
-        <p class="eyebrow">Fama-French 5팩터 + 모멘텀</p>
         <h1>방법론</h1>
         <p class="lede">유니버스, 포트폴리오 분류, 재무제표 항목, 팩터별 계산식과 사이트의 통계 정의.</p>
       </div>
@@ -181,11 +180,5 @@ MDD           = min( W_t / max(W_0..W_t) - 1 ),  W_0 = 1,  W_t = ∏(1 + r)</cod
       </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>Kimchi Data Library · 한국 주식시장 팩터 데이터</span>
-        <span><a href="index.html#contact">문의</a></span>
-      </div>
-    </footer>
   </body>
 </html>

@@ -1,5 +1,5 @@
 // 팩터 수익률 화면 — 기존 Shiny 대시보드(dashboard_server.py)의 동작을 브라우저에서 재현한다.
-import { FREQUENCY_META, getSeries, loadBuckets, loadReturns } from "./data.js";
+import { FREQUENCY_META, getSeries, loadQuintiles, loadReturns } from "./data.js";
 import { annualReturns, arithmeticStats, cumulativeLog, windowStats } from "./stats.js";
 
 const FACTORS = [
@@ -12,7 +12,6 @@ const FACTORS = [
   { code: "CMA", name: "투자" },
 ];
 const MARKET_WEIGHT_ONLY = new Set(["RM", "RMRF"]);
-const RMRF_COMPONENTS = ["RMRF", "RM", "RF"];
 const BUCKETS = ["Q1", "Q2", "Q3", "Q4", "Q5"];
 const WEIGHT_LABEL = { vw: "가치가중", ew: "동일가중" };
 const MINUS = "−";
@@ -343,12 +342,12 @@ function renderStatsTable(monthlySeries) {
       continue;
     }
     const startIdx = result.months == null ? 0 : Math.max(0, dates.length - result.months);
-    sub.textContent = result.stats ? `${dates[startIdx].slice(0, 7)} ~ ${dates[dates.length - 1].slice(0, 7)}` : "기간 부족";
+    sub.textContent = result.stats ? `${dates[startIdx].slice(0, 7)}~` : "기간 부족";
   }
 
   const last = dates.length ? dates[dates.length - 1] : null;
   const title = `${state.factor} · ${WEIGHT_LABEL[effectiveWeight()]}`;
-  $("#stats-sub").textContent = last ? `${title} · 월별 수익률 기준 · ${last}까지` : `${title} · 데이터 없음`;
+  $("#stats-sub").textContent = last ? `${title} · ${last}까지` : `${title} · 데이터 없음`;
   $("#stats-caption").textContent = `${title} 성과 요약 (월별 수익률 기준)`;
 }
 
@@ -428,7 +427,7 @@ async function renderActiveTab(token = renderToken) {
       return;
     }
     setChartState("chart-quantile", "loading", "불러오는 중…");
-    const rows = await loadBuckets("quintile", state.frequency);
+    const rows = await loadQuintiles(state.frequency);
     if (token !== renderToken) return;
     renderQuantile(rows);
   }
@@ -442,91 +441,6 @@ function rerenderForDates() {
     console.error(error);
     setChartState(`chart-${state.tab}`, "error", "데이터를 불러오지 못했습니다.");
   });
-}
-
-// ---------- CSV (기존 download_bundle 과 같은 구성) ----------
-
-function csvCell(value) {
-  if (value == null || (typeof value === "number" && !Number.isFinite(value))) return "";
-  const text = String(value);
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-}
-
-async function buildCsv() {
-  const frequency = state.frequency;
-  const weight = effectiveWeight();
-  const factor = state.factor;
-  const returns = await loadReturns(frequency);
-  const columns = ["section", "date", "year", "frequency", "factor", "bucket", "weight", "ret", "n_stocks"];
-  const rows = [];
-
-  const components = factor === "RMRF" ? RMRF_COMPONENTS : [factor];
-  const filtered = components.map((code) => {
-    const s = getSeries(returns, code, weight);
-    const f = filterByDate(s.dates, s.rets);
-    return { code, dates: f.dates, rets: f.values };
-  });
-  for (const s of filtered) {
-    s.dates.forEach((d, i) =>
-      rows.push({ section: "returns", date: d, year: Number(d.slice(0, 4)), frequency, factor: s.code, weight, ret: s.rets[i] }),
-    );
-  }
-  for (const s of filtered) {
-    for (const a of annualReturns(s.dates, s.rets)) {
-      rows.push({ section: "annual_returns", year: Number(a.year), frequency, factor: s.code, weight, ret: a.ret });
-    }
-  }
-  if (!MARKET_WEIGHT_ONLY.has(factor)) {
-    const col = weight === "vw" ? "ret_vw" : "ret_ew";
-    const [construction, quintile] = await Promise.all([
-      loadBuckets("portfolio", frequency),
-      loadBuckets("quintile", frequency),
-    ]);
-    for (const [section, source] of [
-      ["construction_bucket_returns", construction],
-      ["quintile_bucket_returns", quintile],
-    ]) {
-      for (const r of quantileRows(source)) {
-        rows.push({
-          section,
-          date: r.date,
-          year: Number(r.date.slice(0, 4)),
-          frequency,
-          factor: r.factor,
-          bucket: r.bucket,
-          weight,
-          ret: r[col],
-          n_stocks: r.n_stocks,
-        });
-      }
-    }
-  }
-  const lines = [columns.join(","), ...rows.map((row) => columns.map((col) => csvCell(row[col])).join(","))];
-  return { text: "﻿" + lines.join("\n") + "\n", filename: `kimchi_${frequency}_${factor}_${weight}_all.csv` };
-}
-
-async function downloadCsv(button) {
-  const label = $("span", button);
-  const original = label.textContent;
-  button.disabled = true;
-  label.textContent = "준비 중…";
-  try {
-    const { text, filename } = await buildCsv();
-    const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  } catch (error) {
-    console.error(error);
-    alert("CSV 를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.");
-  } finally {
-    button.disabled = false;
-    label.textContent = original;
-  }
 }
 
 // ---------- 이벤트 ----------
@@ -642,8 +556,6 @@ function bindEvents() {
       selectTab(tabs[next].dataset.tab, true);
     });
   });
-
-  $("#download-csv").addEventListener("click", (event) => downloadCsv(event.currentTarget));
 
   window.addEventListener("themechange", () => rerenderForDates());
   let lastNarrow = isNarrow();

@@ -1,24 +1,39 @@
-// 데이터 주소 설정 — 사이트가 읽는 모든 parquet 주소는 이 파일 한 곳에서만 정한다.
+// 데이터 주소 설정 — 사이트가 읽고 내려주는 모든 파일 주소는 이 파일 한 곳에서만 정한다.
 //
-// 운영: DATA_BASE_URL 을 실제 공개 저장소(R2 등) 주소로 바꾼다. 지금 값은 자리표시자다.
-// 로컬 개발: localhost / 127.0.0.1 에서 열면 site/data (gitignore 된 링크)를 읽는다.
+// 운영: PRODUCTION_DATA_BASE_URL 을 실제 공개 저장소(R2 등) 주소로 바꾼다. 지금 값은 자리표시자다.
+// 로컬 개발: localhost / 127.0.0.1 / Tailscale(100.x.x.x) 에서 열면 site/data (gitignore 된 링크)를 읽는다.
 
 const PRODUCTION_DATA_BASE_URL = "https://data.koreafactors.com";
 const LOCAL_DATA_BASE_URL = "/data";
 
+// 데이터 다운로드 화면에서 내려줄 형식. 저장소에 parquet 만 올리게 되면 "parquet" 로 바꾼다.
+// (차트는 형식과 상관없이 항상 parquet 을 읽는다.)
+export const DOWNLOAD_FORMAT = "csv";
+
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
-export const DATA_BASE_URL = LOCAL_HOSTS.has(window.location.hostname)
+// Tailscale 주소(100.x.x.x)로 외부에서 개발 서버를 열 때도 로컬 데이터를 읽는다.
+const isLocalHost = (h) => LOCAL_HOSTS.has(h) || /^100\.\d+\.\d+\.\d+$/.test(h);
+
+export const DATA_BASE_URL = isLocalHost(window.location.hostname)
   ? LOCAL_DATA_BASE_URL
   : PRODUCTION_DATA_BASE_URL;
 
-export const DATASETS = {
-  returns_monthly: `${DATA_BASE_URL}/ff/returns_monthly.parquet`,
-  returns_daily: `${DATA_BASE_URL}/ff/returns_daily.parquet`,
-  portfolio_returns_monthly: `${DATA_BASE_URL}/ff/portfolio_returns_monthly.parquet`,
-  portfolio_returns_daily: `${DATA_BASE_URL}/ff/portfolio_returns_daily.parquet`,
-  quintile_returns_monthly: `${DATA_BASE_URL}/ff/quintile_returns_monthly.parquet`,
-  quintile_returns_daily: `${DATA_BASE_URL}/ff/quintile_returns_daily.parquet`,
-  stats_monthly: `${DATA_BASE_URL}/ff/stats_monthly.parquet`,
-  metadata: `${DATA_BASE_URL}/ff/metadata.parquet`,
-};
+const FILES = [
+  "returns_monthly",
+  "returns_daily",
+  "portfolio_returns_monthly",
+  "portfolio_returns_daily",
+  "quintile_returns_monthly",
+  "quintile_returns_daily",
+  "stats_monthly",
+  "metadata",
+];
+
+const urlsFor = (ext) => Object.fromEntries(FILES.map((name) => [name, `${DATA_BASE_URL}/ff/${name}.${ext}`]));
+
+// 차트가 읽는 parquet
+export const DATASETS = urlsFor("parquet");
+
+// 다운로드 화면의 받기 링크
+export const DOWNLOADS = urlsFor(DOWNLOAD_FORMAT);

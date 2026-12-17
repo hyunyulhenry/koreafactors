@@ -68,17 +68,16 @@ export function getSeries(seriesMap, factor, weight) {
   return seriesMap.get(seriesKey(factor, weight)) || { dates: [], rets: [] };
 }
 
-// 버킷 포트폴리오 수익률(kind: "quintile" | "portfolio"): 행 배열 { date, factor, bucket, ret_vw, ret_ew, n_stocks }.
-export function loadBuckets(kind, frequency) {
-  return cached(`${kind}_${frequency}`, async () => {
+// 5분위 포트폴리오 수익률: 행 배열 { date, factor, bucket, ret_vw, ret_ew }.
+export function loadQuintiles(frequency) {
+  return cached(`quintile_${frequency}`, async () => {
     const dateCol = FREQUENCY_META[frequency].dateCol;
-    const rows = await readParquet(`${kind}_returns_${frequency}`, [
+    const rows = await readParquet(`quintile_returns_${frequency}`, [
       dateCol,
       "factor",
       "bucket",
       "ret_vw",
       "ret_ew",
-      "n_stocks",
     ]);
     const out = [];
     for (const row of rows) {
@@ -90,7 +89,6 @@ export function loadBuckets(kind, frequency) {
         bucket: String(row.bucket),
         ret_vw: row.ret_vw == null ? null : Number(row.ret_vw),
         ret_ew: row.ret_ew == null ? null : Number(row.ret_ew),
-        n_stocks: row.n_stocks == null ? null : Number(row.n_stocks),
       });
     }
     out.sort((a, b) => (a.bucket < b.bucket ? -1 : a.bucket > b.bucket ? 1 : a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
