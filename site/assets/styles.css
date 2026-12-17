@@ -1795,13 +1795,47 @@ body.landing-page {
   padding-bottom: 56px;
 }
 
-/* 방법론: 데이터셋 탭 */
-.method-tabs {
-  margin: 0 0 24px;
-  padding: 0;
-}
-
+/* 방법론: 데이터셋 묶음 목차 */
 .method-soon {
   margin: 24px 0;
   color: var(--ink-3);
+}
+
+.toc-group + .toc-group {
+  margin-top: 2px;
+}
+.toc-set {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.toc-set:hover {
+  background: var(--surface-2);
+}
+.toc-set::after {
+  content: "›";
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.toc-set[aria-expanded="true"] {
+  background: var(--surface-2);
+}
+.toc-set[aria-expanded="true"]::after {
+  content: "⌄";
+}
+.toc-group ol {
+  margin: 2px 0 10px 14px;
+}
+.toc-set[aria-expanded="false"] + ol {
+  display: none;
 }

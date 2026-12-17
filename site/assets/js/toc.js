@@ -1,10 +1,28 @@
-// 방법론 목차 — 지금 읽는 절을 aria-current 로 표시한다.
+// 방법론 목차: 데이터셋(파마-프렌치 / JKP / Open Asset Pricing)을 고르고, 지금 읽는 절을 aria-current 로 표시한다.
+// 주소의 ?tab=jkp 로 데이터셋을 직접 열 수 있다.
 (function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a[href^='#']"));
-  if (!links.length || !("IntersectionObserver" in window)) return;
-  var heads = links.map(function (a) {
-    return document.getElementById(a.getAttribute("href").slice(1));
-  });
+  var sets = Array.prototype.slice.call(document.querySelectorAll(".toc-set"));
+  if (!sets.length) return;
+  var links = [];
+  var heads = [];
+
+  function collect(name) {
+    var group = document.getElementById("set-" + name).parentNode;
+    links = Array.prototype.slice.call(group.querySelectorAll("a[href^='#']"));
+    heads = links.map(function (a) {
+      return document.getElementById(a.getAttribute("href").slice(1));
+    });
+  }
+
+  function select(name) {
+    sets.forEach(function (btn) {
+      var on = btn.dataset.set === name;
+      btn.setAttribute("aria-expanded", String(on));
+      document.getElementById(btn.getAttribute("aria-controls")).hidden = !on;
+    });
+    collect(name);
+    update();
+  }
 
   function mark(index) {
     links.forEach(function (a, i) {
@@ -15,6 +33,7 @@
 
   // 화면 위쪽 40% 선을 지난 마지막 제목이 현재 절이다.
   function update() {
+    if (!links.length) return;
     var line = window.innerHeight * 0.4;
     var current = 0;
     heads.forEach(function (h, i) {
@@ -25,9 +44,21 @@
     mark(current);
   }
 
-  var observer = new IntersectionObserver(update, { rootMargin: "0px 0px -60% 0px", threshold: [0, 1] });
-  heads.forEach(function (h) {
-    if (h) observer.observe(h);
+  sets.forEach(function (btn, i) {
+    btn.addEventListener("click", function () {
+      select(btn.dataset.set);
+      var url = new URL(location.href);
+      if (i === 0) url.searchParams.delete("tab");
+      else url.searchParams.set("tab", btn.dataset.set);
+      history.replaceState(null, "", url);
+      window.scrollTo(0, 0);
+    });
   });
-  update();
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+
+  var wanted = new URLSearchParams(location.search).get("tab");
+  var known = sets.map(function (b) { return b.dataset.set; });
+  select(known.indexOf(wanted) > 0 ? wanted : known[0]);
 })();

@@ -24,7 +24,6 @@
     <link rel="stylesheet" href="assets/styles.css" />
     <script src="assets/js/theme.js"></script>
     <script src="assets/js/toc.js" defer></script>
-    <script src="assets/js/method-tabs.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -52,26 +51,29 @@
       <h1 class="sr-only">방법론</h1>
 
 
-      <div class="tablist method-tabs" role="tablist" aria-label="데이터셋">
-        <button type="button" role="tab" id="tab-fama-french" aria-controls="panel-fama-french" aria-selected="true" data-tab="fama-french">파마-프렌치</button>
-        <button type="button" role="tab" id="tab-jkp" aria-controls="panel-jkp" aria-selected="false" tabindex="-1" data-tab="jkp">JKP</button>
-        <button type="button" role="tab" id="tab-open-asset-pricing" aria-controls="panel-open-asset-pricing" aria-selected="false" tabindex="-1" data-tab="open-asset-pricing">Open Asset Pricing</button>
-      </div>
-
-      <div role="tabpanel" id="panel-fama-french" aria-labelledby="tab-fama-french">
       <div class="doc-layout">
-        <nav class="toc" aria-label="목차">
-          <p>목차</p>
-          <ol>
-            <li><a href="#principles">공통 원칙</a></li>
-            <li><a href="#sorting">포트폴리오 분류</a></li>
-            <li><a href="#accounting">재무제표 항목</a></li>
-            <li><a href="#formulas">기본 계산식</a></li>
-            <li><a href="#factors">팩터별 계산</a></li>
-            <li><a href="#stats">통계 계산</a></li>
-          </ol>
+        <nav class="toc" aria-label="방법론 목차">
+          <div class="toc-group">
+            <button type="button" class="toc-set" id="set-fama-french" data-set="fama-french" aria-controls="panel-fama-french" aria-expanded="true">파마-프렌치</button>
+            <ol>
+              <li><a href="#principles">공통 원칙</a></li>
+              <li><a href="#sorting">포트폴리오 분류</a></li>
+              <li><a href="#accounting">재무제표 항목</a></li>
+              <li><a href="#formulas">기본 계산식</a></li>
+              <li><a href="#factors">팩터별 계산</a></li>
+              <li><a href="#stats">통계 계산</a></li>
+            </ol>
+          </div>
+          <div class="toc-group">
+            <button type="button" class="toc-set" id="set-jkp" data-set="jkp" aria-controls="panel-jkp" aria-expanded="false">JKP</button>
+          </div>
+          <div class="toc-group">
+            <button type="button" class="toc-set" id="set-open-asset-pricing" data-set="open-asset-pricing" aria-controls="panel-open-asset-pricing" aria-expanded="false">Open Asset Pricing</button>
+          </div>
         </nav>
 
+        <div class="doc-body">
+        <div id="panel-fama-french" role="region" aria-labelledby="set-fama-french">
         <article class="prose">
           <h2 id="principles">공통 원칙</h2>
           <ul>
@@ -203,15 +205,14 @@ MDD           = min( W_t / max(W_0..W_t) - 1 ),  W_0 = 1,  W_t = ∏(1 + r)</cod
             <li><strong>5분위 막대</strong>의 연율 수익률은 산술 평균 × 연 기간 수(월 12, 일 252), 샤프지수는 그 값 ÷ 연율 변동성이다.</li>
           </ul>
         </article>
-      </div>
-      </div>
-
-      <div role="tabpanel" id="panel-jkp" aria-labelledby="tab-jkp" hidden>
-        <p class="method-soon">준비 중입니다.</p>
-      </div>
-
-      <div role="tabpanel" id="panel-open-asset-pricing" aria-labelledby="tab-open-asset-pricing" hidden>
-        <p class="method-soon">준비 중입니다.</p>
+        </div>
+        <div id="panel-jkp" role="region" aria-labelledby="set-jkp" hidden>
+          <p class="method-soon">준비 중입니다.</p>
+        </div>
+        <div id="panel-open-asset-pricing" role="region" aria-labelledby="set-open-asset-pricing" hidden>
+          <p class="method-soon">준비 중입니다.</p>
+        </div>
+        </div>
       </div>
     </main>
 
