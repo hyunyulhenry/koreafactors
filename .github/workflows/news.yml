@@ -1,11 +1,9 @@
-name: Discussions 동기화
+name: 공지 동기화
 
-# Discussions(공지·질문·데이터 요청) 글과 댓글이 바뀌면 site/*.json 을 갱신해 커밋한다(Vercel 이 자동 배포).
+# Discussions 의 Announcements 글이 바뀌면 site/news.json 을 갱신해 커밋한다(Vercel 이 자동 배포).
 on:
   discussion:
-    types: [created, edited, deleted, category_changed, answered, unanswered]
-  discussion_comment:
-    types: [created, deleted]
+    types: [created, edited, deleted, category_changed]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +11,7 @@ permissions:
 
 jobs:
   sync:
+    if: github.event_name == 'workflow_dispatch' || github.event.discussion.category.name == 'Announcements'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,10 +20,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: 변경 커밋
         run: |
-          if [ -n "$(git status --porcelain site)" ]; then
+          if [ -n "$(git status --porcelain site/news.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add site/news.json site/qna.json site/requests.json
-            git commit -m "chore: Discussions 동기화"
+            git add site/news.json
+            git commit -m "chore: 공지 동기화"
             git push
           fi

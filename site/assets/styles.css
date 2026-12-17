@@ -1586,27 +1586,78 @@ body.landing-page {
   color: var(--ink-3);
 }
 
-/* 질문·데이터 요청 목록 위 안내 */
-.feed-intro {
-  margin: 0 0 14px;
+
+/* 소개: 커뮤니티 카드 */
+.community {
+  margin-top: 44px;
+  text-align: center;
+}
+
+.community-label {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--ink);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.community-card {
+  padding: 28px 24px 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.community-card h3 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.community-card p {
+  margin: 10px auto 0;
+  max-width: 560px;
   font-size: var(--fs-base);
+  line-height: 1.7;
   color: var(--ink-2);
 }
 
-.feed-new {
+.community-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.cta {
   display: inline-block;
-  margin-left: 6px;
-  padding: 4px 12px;
+  padding: 9px 20px;
   border: 1px solid var(--ink);
-  border-radius: var(--radius-sm);
-  background: var(--ink);
-  color: var(--bg);
-  font-size: var(--fs-sm);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: var(--fs-base);
   font-weight: 650;
   text-decoration: none;
 }
 
-.feed-new:hover {
+.cta:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.cta-primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.cta-primary:hover {
+  background: var(--ink);
   color: var(--bg);
   opacity: 0.85;
+}
+
+.landing-page .landing {
+  padding-bottom: 56px;
 }

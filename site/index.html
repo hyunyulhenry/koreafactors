@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link rel="stylesheet" href="assets/styles.css" />
     <script src="assets/js/theme.js"></script>
-    <script type="module" src="assets/js/landing.js"></script>
+    <script type="module" src="assets/js/feed.js"></script>
   </head>
   <body class="landing-page">
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -38,9 +38,6 @@
           <a href="factors.html">팩터 수익률</a>
           <a href="downloads.html">데이터 다운로드</a>
           <a href="methodology.html">방법론</a>
-          <a href="qna.html">질문</a>
-          <a href="requests.html">데이터 요청</a>
-          <a href="updates.html">업데이트</a>
           <a href="contact.html">문의</a>
         </nav>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환">
@@ -60,11 +57,23 @@
           <a class="author-name" href="contact.html">이현열 (Henry)</a>
           <a class="author-sub" href="https://youtube.com/@quant_univ" target="_blank" rel="noopener">헨리의 퀀트대학</a>
         </section>
+        <section class="landing-news" aria-labelledby="news-title">
+          <h2 id="news-title">공지</h2>
+          <ul class="updates-list" id="updates-list" data-page-size="3"></ul>
+          <nav class="pager" id="pager" aria-label="페이지 이동" hidden></nav>
+        </section>
 
-        <section class="landing-news" aria-labelledby="news-title" hidden>
-          <h2 id="news-title">업데이트</h2>
-          <ul id="news-list"></ul>
-          <a class="landing-more" href="updates.html">전체 보기</a>
+        <section class="community" aria-labelledby="community-title">
+          <h2 class="community-label" id="community-title">커뮤니티</h2>
+          <div class="community-card">
+            <h3>필요한 팩터나 데이터가 없나요?</h3>
+            <p>궁금한 점, 추가했으면 하는 팩터·데이터·기간을 알려 주세요. 질문과 요청은 GitHub Discussions에서 받습니다.</p>
+            <div class="community-actions">
+              <a class="cta cta-primary" href="https://github.com/hyunyulhenry/koreafactors/discussions" target="_blank" rel="noopener">Discussions 참여</a>
+              <a class="cta" href="https://github.com/hyunyulhenry/koreafactors/discussions/new?category=ideas" target="_blank" rel="noopener">데이터 요청</a>
+              <a class="cta" href="contact.html">문의</a>
+            </div>
+          </div>
         </section>
       </div>
     </main>
