@@ -681,11 +681,9 @@ pre {
   padding-bottom: 4px;
 }
 @media (min-width: 1200px) {
+  /* 지표 열은 고정 폭, 나머지 기간 열이 남은 폭을 똑같이 나눈다 */
   .stats-table th:first-child {
-    width: auto;
-  }
-  .stats-table thead th[data-window] {
-    width: 148px;
+    width: 200px;
   }
 }
 
