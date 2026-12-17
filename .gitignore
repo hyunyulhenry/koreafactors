@@ -4,3 +4,6 @@
 node_modules/
 .vercel/
 .DS_Store
+
+# 로컬 개발용 데이터 링크 (외장 디스크의 parquet)
+site/data
