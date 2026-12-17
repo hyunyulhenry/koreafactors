@@ -163,18 +163,32 @@ function cancelReveal(chartId) {
 
 function playReveal(chartId) {
   const el = document.getElementById(chartId);
-  const layer = el.querySelector(".cartesianlayer .scatterlayer, .cartesianlayer .barlayer");
+  const layers = el.querySelectorAll(".cartesianlayer .scatterlayer, .cartesianlayer .barlayer");
   // 애니메이션을 먼저 걸고 가림막을 걷어야 첫 프레임부터 끊김이 없다.
-  if (layer && layer.animate && canReveal()) {
-    layer.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], {
-      duration: REVEAL_MS,
-      easing: "cubic-bezier(0.25, 0.6, 0.3, 1)",
+  if (canReveal()) {
+    layers.forEach((layer) => {
+      if (!layer.animate) return;
+      layer.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], {
+        duration: REVEAL_MS,
+        easing: "cubic-bezier(0.25, 0.6, 0.3, 1)",
+      });
     });
   }
   el.removeAttribute("data-reveal-prep");
 }
 
 // ---------- 차트 ----------
+
+// 선택 기간 시작을 1로 둔 지수의 고점 대비 낙폭(0 이하). 성과 요약의 MDD 와 같은 정의다.
+function drawdownSeries(rets) {
+  let wealth = 1;
+  let peak = 1;
+  return rets.map((r) => {
+    wealth *= r > -1 ? 1 + r : 0;
+    if (wealth > peak) peak = wealth;
+    return wealth / peak - 1;
+  });
+}
 
 function renderCumulative(series) {
   const { dates, values } = filterByDate(series.dates, series.rets);
@@ -211,7 +225,24 @@ function renderCumulative(series) {
     spikethickness: 1,
     spikedash: "solid",
   };
-  layout.yaxis = { ...layout.yaxis, title: { ...layout.yaxis.title, text: "누적 로그수익률" }, tickformat: ".2f" };
+  // 위: 누적 로그수익률, 아래: 같은 시간축의 낙폭(MDD 곡선)
+  layout.xaxis.anchor = "y2";
+  layout.yaxis = {
+    ...layout.yaxis,
+    domain: [0.3, 1],
+    title: { ...layout.yaxis.title, text: "누적 로그수익률" },
+    tickformat: ".2f",
+  };
+  layout.yaxis2 = {
+    ...layout.yaxis,
+    domain: [0, 0.22],
+    anchor: "x",
+    title: { ...layout.yaxis.title, text: "낙폭" },
+    tickformat: ".0%",
+    nticks: 3,
+    rangemode: "tozero",
+  };
+  const dd = drawdownSeries(values);
   layout.hovermode = "x";
   const drawn = Plotly.react(
     "chart-cum",
@@ -225,6 +256,17 @@ function renderCumulative(series) {
         customdata: custom,
         hovertemplate:
           `<b>%{x|${state.frequency === "monthly" ? "%Y-%m" : "%Y-%m-%d"}}</b><br>수익률 %{customdata[0]}<br>로그수익률 %{customdata[1]}<br>누적 로그수익률 %{customdata[2]}<extra></extra>`,
+      },
+      {
+        type: "scatter",
+        mode: "lines",
+        x: dates,
+        y: dd,
+        yaxis: "y2",
+        line: { color: c.neg, width: 1.5 },
+        fill: "tozeroy",
+        fillcolor: c.neg + "33",
+        hovertemplate: "낙폭 %{y:.1%}<extra></extra>",
       },
     ],
     layout,
