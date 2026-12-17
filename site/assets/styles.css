@@ -1794,3 +1794,14 @@ body.landing-page {
 .landing-page .landing {
   padding-bottom: 56px;
 }
+
+/* 방법론: 데이터셋 탭 */
+.method-tabs {
+  margin: 0 0 24px;
+  padding: 0;
+}
+
+.method-soon {
+  margin: 24px 0;
+  color: var(--ink-3);
+}

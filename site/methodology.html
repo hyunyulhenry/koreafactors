@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="assets/styles.css" />
     <script src="assets/js/theme.js"></script>
     <script src="assets/js/toc.js" defer></script>
+    <script src="assets/js/method-tabs.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -35,9 +36,9 @@
         </a>
         <nav class="site-nav" aria-label="주 메뉴">
           <a href="./">소개</a>
-          <a href="factors.html">팩터 수익률</a>
-          <a href="downloads.html">데이터 다운로드</a>
+          <a href="factors.html">파마-프렌치</a>
           <a href="methodology.html" aria-current="page">방법론</a>
+          <a href="downloads.html">데이터 다운로드</a>
           <a href="contact.html">만든이</a>
         </nav>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드로 전환">
@@ -50,9 +51,17 @@
     <main id="main" class="container page">
       <div class="page-head">
         <h1>방법론</h1>
-        <p class="lede">유니버스, 포트폴리오 분류, 재무제표 항목, 팩터별 계산식과 사이트의 통계 정의.</p>
+        <p class="lede">데이터셋별 팩터 구성 방법과 통계 정의.</p>
       </div>
 
+
+      <div class="tablist method-tabs" role="tablist" aria-label="데이터셋">
+        <button type="button" role="tab" id="tab-fama-french" aria-controls="panel-fama-french" aria-selected="true" data-tab="fama-french">파마-프렌치</button>
+        <button type="button" role="tab" id="tab-jkp" aria-controls="panel-jkp" aria-selected="false" tabindex="-1" data-tab="jkp">JKP</button>
+        <button type="button" role="tab" id="tab-open-asset-pricing" aria-controls="panel-open-asset-pricing" aria-selected="false" tabindex="-1" data-tab="open-asset-pricing">Open Asset Pricing</button>
+      </div>
+
+      <div role="tabpanel" id="panel-fama-french" aria-labelledby="tab-fama-french">
       <div class="doc-layout">
         <nav class="toc" aria-label="목차">
           <p>목차</p>
@@ -197,6 +206,15 @@ MDD           = min( W_t / max(W_0..W_t) - 1 ),  W_0 = 1,  W_t = ∏(1 + r)</cod
             <li><strong>5분위 막대</strong>의 연율 수익률은 산술 평균 × 연 기간 수(월 12, 일 252), 샤프지수는 그 값 ÷ 연율 변동성이다.</li>
           </ul>
         </article>
+      </div>
+      </div>
+
+      <div role="tabpanel" id="panel-jkp" aria-labelledby="tab-jkp" hidden>
+        <p class="method-soon">준비 중입니다.</p>
+      </div>
+
+      <div role="tabpanel" id="panel-open-asset-pricing" aria-labelledby="tab-open-asset-pricing" hidden>
+        <p class="method-soon">준비 중입니다.</p>
       </div>
     </main>
 
