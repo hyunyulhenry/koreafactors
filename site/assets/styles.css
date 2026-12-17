@@ -1520,3 +1520,13 @@ body.landing-page {
     top: 12px;
   }
 }
+
+.landing-ask {
+  margin: 10px 0 0;
+  font-size: var(--fs-base);
+  color: var(--ink-2);
+}
+
+.contact-second {
+  margin-top: 16px;
+}
