@@ -1,4 +1,4 @@
-// 방법론 목차: 데이터셋(파마-프렌치 / JKP / Open Source Asset Pricing)을 고르고, 지금 읽는 절을 aria-current 로 표시한다.
+// 방법론·데이터 페이지 목차: 데이터셋(파마-프렌치 / JKP / Open Source Asset Pricing)을 고르고, 지금 읽는 절을 aria-current 로 표시한다.
 // 주소의 ?tab=jkp 로 데이터셋을 직접 열 수 있다.
 (function () {
   var sets = Array.prototype.slice.call(document.querySelectorAll(".toc-set"));

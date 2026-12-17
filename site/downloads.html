@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="assets/styles.css" />
     <script src="assets/js/theme.js"></script>
     <script type="module" src="assets/js/downloads.js"></script>
+    <script src="assets/js/toc.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -49,6 +50,21 @@
 
     <main id="main" class="container page">
       <h1 class="sr-only">데이터</h1>
+      <div class="doc-layout">
+        <nav class="toc" aria-label="데이터셋">
+          <div class="toc-group">
+            <button type="button" class="toc-set" id="set-fama-french" data-set="fama-french" aria-controls="panel-fama-french" aria-expanded="true">파마-프렌치</button>
+          </div>
+          <div class="toc-group">
+            <button type="button" class="toc-set" id="set-jkp" data-set="jkp" aria-controls="panel-jkp" aria-expanded="false">JKP</button>
+          </div>
+          <div class="toc-group">
+            <button type="button" class="toc-set" id="set-open-asset-pricing" data-set="open-asset-pricing" aria-controls="panel-open-asset-pricing" aria-expanded="false">Open Source Asset Pricing</button>
+          </div>
+        </nav>
+
+        <div class="doc-body">
+        <div id="panel-fama-french" role="region" aria-labelledby="set-fama-french">
       <div class="page-head">
         <p class="lede">
           날짜 형식은 <span class="nowrap">YYYY-MM-DD</span>입니다. 월별 파일의 날짜 열은 <code class="nowrap">eom</code>(해당 월의 마지막 거래일), 일별 파일의 날짜 열은 <code class="nowrap">date</code>입니다.
@@ -106,7 +122,15 @@
           </table>
         </div>
       </section>
-
+        </div>
+        <div id="panel-jkp" role="region" aria-labelledby="set-jkp" hidden>
+          <p class="method-soon">준비 중입니다.</p>
+        </div>
+        <div id="panel-open-asset-pricing" role="region" aria-labelledby="set-open-asset-pricing" hidden>
+          <p class="method-soon">준비 중입니다.</p>
+        </div>
+        </div>
+      </div>
     </main>
 
   </body>
