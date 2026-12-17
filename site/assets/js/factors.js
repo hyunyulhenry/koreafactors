@@ -229,13 +229,13 @@ function renderCumulative(series) {
   layout.xaxis.anchor = "y2";
   layout.yaxis = {
     ...layout.yaxis,
-    domain: [0.3, 1],
+    domain: [0.28, 1],
     title: { ...layout.yaxis.title, text: "누적 로그수익률" },
     tickformat: ".2f",
   };
   layout.yaxis2 = {
     ...layout.yaxis,
-    domain: [0, 0.22],
+    domain: [0, 0.235],
     anchor: "x",
     title: { ...layout.yaxis.title, text: "낙폭" },
     tickformat: ".0%",

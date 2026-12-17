@@ -1525,14 +1525,16 @@ body.landing-page {
   }
   .header-inner {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
     align-items: center;
-    gap: 6px;
+    gap: 6px 28px;
     height: auto;
     padding: 20px 24px 0;
   }
   .brand {
+    grid-column: 1 / -1;
     justify-self: center;
     gap: 16px;
     font-size: 36px;
@@ -1551,9 +1553,8 @@ body.landing-page {
     bottom: -3px;
   }
   .theme-toggle {
-    position: absolute;
-    top: 20px;
-    right: 24px;
+    justify-self: start;
+    margin-bottom: 10px;
   }
   .toc {
     top: 24px;
@@ -1647,7 +1648,7 @@ body.landing-page {
     padding: 6px 16px;
   }
   .theme-toggle {
-    top: 12px;
+    margin-bottom: 6px;
   }
 }
 
