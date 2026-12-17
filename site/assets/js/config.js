@@ -8,7 +8,7 @@ const LOCAL_DATA_BASE_URL = "/data";
 
 // 데이터 다운로드 화면에서 내려줄 형식. 저장소에 parquet 만 올리게 되면 "parquet" 로 바꾼다.
 // (차트는 형식과 상관없이 항상 parquet 을 읽는다.)
-export const DOWNLOAD_FORMAT = "csv";
+export const DOWNLOAD_FORMAT = "parquet";
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
