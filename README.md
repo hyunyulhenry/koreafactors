@@ -9,24 +9,26 @@ Fama-French 5팩터와 모멘텀(MOM)의 월별·일별 수익률, 포트폴리�
 
 | 페이지 | 내용 |
 |---|---|
-| 소개 (홈) | 한 줄 설명, 질문·데이터 요청 링크, 만든이, 최근 업데이트 |
+| 소개 (홈) | 한 줄 설명, 만든이, 최근 업데이트 |
 | 팩터 수익률 | 조회 조건, 누적·연도별·5분위 차트, 성과 요약 표(수익률·변동성·샤프지수·MDD) |
 | 데이터 다운로드 | 파일 목록, 크기, 받기 링크 |
 | 방법론 | 팩터 구성과 통계 정의 |
 | 업데이트 | 갱신 내역 |
-| 문의 | 연락처, 질문·데이터 요청 링크 |
+| 질문 · 데이터 요청 | GitHub Discussions 글 목록과 작성 링크 |
+| 문의 | 연락처 |
 
-## 질문·데이터 요청
+## Discussions 연동
 
-이 저장소의 [Discussions](https://github.com/hyunyulhenry/koreafactors/discussions)에서 받습니다(Q&A·Ideas·General).
+사이트의 질문·데이터 요청·업데이트 페이지는 저장소 [Discussions](https://github.com/hyunyulhenry/koreafactors/discussions)와 연결됩니다. 글·댓글이 바뀌면 GitHub Actions(`.github/workflows/news.yml`)가 `site/*.json`을 갱신하고 사이트에 자동 반영됩니다.
 
-## 공지 쓰는 법
+| 사이트 페이지 | Discussions 카테고리 | 파일 |
+|---|---|---|
+| 업데이트(공지) | Announcements (관리자만 작성) | `news.json` |
+| 질문 | Q&A | `qna.json` |
+| 데이터 요청 | Ideas | `requests.json` |
 
-저장소 [Discussions](https://github.com/hyunyulhenry/koreafactors/discussions)의 **Announcements** 카테고리에 글을 쓰면, GitHub Actions(`.github/workflows/news.yml`)가 `site/news.json`을 갱신하고 사이트(소개·업데이트 페이지)에 자동 반영됩니다.
-
-- 제목 = 공지 제목, 본문 첫 문단 = 요약
-- 본문에 `날짜: 2026-12-17` 한 줄을 쓰면 그 날짜로 표시하고, 없으면 글을 쓴 날짜를 씁니다.
-- 수동 실행: Actions 탭에서 "공지 동기화"를 Run workflow. 로컬에서는 `python3 scripts/sync_news.py`.
+- 공지 본문에 `날짜: 2026-12-17` 한 줄을 쓰면 그 날짜로 표시하고, 없으면 글을 쓴 날짜를 씁니다. 본문 첫 문단이 요약입니다.
+- 수동 실행: Actions 탭에서 "Discussions 동기화"를 Run workflow. 로컬에서는 `python3 scripts/sync_discussions.py`.
 
 ## 데이터
 

@@ -37,6 +37,8 @@
           <a href="factors.html">팩터 수익률</a>
           <a href="downloads.html">데이터 다운로드</a>
           <a href="methodology.html">방법론</a>
+          <a href="qna.html">질문</a>
+          <a href="requests.html">데이터 요청</a>
           <a href="updates.html" aria-current="page">업데이트</a>
           <a href="contact.html">문의</a>
         </nav>
@@ -53,11 +55,11 @@
       </div>
 
       <section class="card" aria-label="업데이트 내역">
-        <ul class="updates-list" id="updates-list"></ul>
+        <ul class="updates-list" id="updates-list" data-src="news.json" data-kind="news" data-empty="아직 공지가 없습니다."></ul>
       </section>
       <nav class="pager" id="pager" aria-label="페이지 이동" hidden></nav>
 
     </main>
-      <script type="module" src="assets/js/updates.js"></script>
+      <script type="module" src="assets/js/feed.js"></script>
   </body>
 </html>

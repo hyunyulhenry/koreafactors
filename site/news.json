@@ -3,18 +3,30 @@
     "date": "2026-08-04",
     "title": "시계열 추가 (2000년 이전 데이터 추가)",
     "summary": "2000년 이전 기간의 데이터를 추가했습니다.",
-    "url": "https://github.com/hyunyulhenry/koreafactors/discussions/3"
+    "url": "https://github.com/hyunyulhenry/koreafactors/discussions/3",
+    "author": "hyunyulhenry",
+    "comments": 0,
+    "answered": false,
+    "votes": 1
   },
   {
     "date": "2026-05-25",
     "title": "일별 데이터 자동 업데이트",
     "summary": "일별 팩터 수익률이 매일 자동으로 갱신됩니다.",
-    "url": "https://github.com/hyunyulhenry/koreafactors/discussions/2"
+    "url": "https://github.com/hyunyulhenry/koreafactors/discussions/2",
+    "author": "hyunyulhenry",
+    "comments": 0,
+    "answered": false,
+    "votes": 1
   },
   {
     "date": "2026-05-19",
     "title": "김치 데이터 라이브러리 오픈",
     "summary": "한국 주식시장 팩터 수익률 사이트를 열었습니다.",
-    "url": "https://github.com/hyunyulhenry/koreafactors/discussions/1"
+    "url": "https://github.com/hyunyulhenry/koreafactors/discussions/1",
+    "author": "hyunyulhenry",
+    "comments": 0,
+    "answered": false,
+    "votes": 1
   }
 ]

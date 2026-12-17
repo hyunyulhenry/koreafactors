@@ -1521,15 +1521,7 @@ body.landing-page {
   }
 }
 
-.landing-ask {
-  margin: 10px 0 0;
-  font-size: var(--fs-base);
-  color: var(--ink-2);
-}
 
-.contact-second {
-  margin-top: 16px;
-}
 
 /* 공지 항목: 제목 링크 + 요약 */
 .updates-list a {
@@ -1592,4 +1584,29 @@ body.landing-page {
   margin: 10px 0 0;
   font-size: var(--fs-sm);
   color: var(--ink-3);
+}
+
+/* 질문·데이터 요청 목록 위 안내 */
+.feed-intro {
+  margin: 0 0 14px;
+  font-size: var(--fs-base);
+  color: var(--ink-2);
+}
+
+.feed-new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.feed-new:hover {
+  color: var(--bg);
+  opacity: 0.85;
 }

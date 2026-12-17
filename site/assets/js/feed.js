@@ -1,9 +1,11 @@
-// 업데이트 페이지: 공지를 페이지 단위로 보여 준다(주소의 ?page=2 로 직접 열 수 있다).
-import { loadNews, renderNews } from "./news.js";
+// 업데이트·질문·데이터 요청 페이지: 목록을 페이지 단위로 보여 준다(주소의 ?page=2 로 직접 열 수 있다).
+// 목록 요소의 data-src(JSON), data-kind(news|post), data-empty(빈 목록 문구)를 쓴다.
+import { loadFeed, renderNews } from "./news.js";
 
 const PAGE_SIZE = 5;
 const list = document.getElementById("updates-list");
 const pager = document.getElementById("pager");
+const { src, kind = "news", empty = "아직 글이 없습니다." } = list.dataset;
 let items = [];
 let page = 1;
 
@@ -42,7 +44,7 @@ function renderPager() {
 
 function go(target, { push = true } = {}) {
   page = Math.min(Math.max(1, target), pageCount());
-  renderNews(list, items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), { withSummary: true });
+  renderNews(list, items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), { withSummary: true, kind });
   renderPager();
   if (push) {
     const url = new URL(location.href);
@@ -52,12 +54,19 @@ function go(target, { push = true } = {}) {
   }
 }
 
-loadNews()
+function message(text) {
+  list.replaceChildren();
+  const li = document.createElement("li");
+  const span = document.createElement("span");
+  span.textContent = text;
+  li.append(span);
+  list.append(li);
+}
+
+loadFeed(src)
   .then((all) => {
-    if (!all.length) throw new Error("empty");
     items = all;
+    if (!items.length) return message(empty);
     go(Number(new URLSearchParams(location.search).get("page")) || 1, { push: false });
   })
-  .catch(() => {
-    list.innerHTML = "<li><span>공지를 불러오지 못했습니다.</span></li>";
-  });
+  .catch(() => message("목록을 불러오지 못했습니다."));
