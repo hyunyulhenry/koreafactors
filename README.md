@@ -20,7 +20,7 @@ Fama-French 5팩터와 모멘텀(MOM)의 월별·일별 수익률, 포트폴리�
 저장소 [Discussions](https://github.com/hyunyulhenry/koreafactors/discussions)의 **Announcements** 카테고리(관리자만 작성)에 글을 쓰면, GitHub Actions(`.github/workflows/news.yml`)가 `site/news.json`을 갱신하고 소개 페이지의 공지에 자동 반영됩니다. 질문·데이터 요청은 같은 Discussions의 Q&A·Ideas에서 받습니다.
 
 - 제목 = 공지 제목, 본문 첫 문단 = 요약
-- 본문에 `날짜: 2026-12-17` 한 줄을 쓰면 그 날짜로 표시하고, 없으면 글을 쓴 날짜를 씁니다.
+- 본문에 `날짜: 2026-12-17` 한 줄을 쓰면 그 날짜로 표시하고, 없으면 GitHub 작성일(한국 시간)을 씁니다.
 - 수동 실행: Actions 탭에서 "공지 동기화"를 Run workflow. 로컬에서는 `python3 scripts/sync_discussions.py`.
 
 ## 데이터

@@ -1,6 +1,6 @@
 """GitHub Discussions 의 Announcements 글을 site/news.json 으로 내려받는다(소개·업데이트 페이지의 공지).
 
-공지는 저장소 관리자만 쓸 수 있다. 본문에 `날짜: YYYY-MM-DD` 한 줄이 있으면 그 날짜를, 없으면 글을 쓴 날짜를 쓴다.
+공지는 저장소 관리자만 쓸 수 있다. 본문에 `날짜: YYYY-MM-DD` 한 줄이 있으면 그 날짜를, 없으면 글을 쓴 날짜(한국 시간)를 쓴다.
 GitHub Actions(.github/workflows/news.yml)가 공지가 바뀔 때마다 이 스크립트를 돌린다.
 로컬에서는 `gh auth login` 이 되어 있으면 토큰을 자동으로 쓴다.
 """
@@ -10,7 +10,9 @@ import re
 import subprocess
 import sys
 import urllib.request
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 OWNER, REPO = "hyunyulhenry", "koreafactors"
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -56,7 +58,8 @@ def summarize(body: str) -> str:
 def to_item(d: dict) -> dict:
     body = d["body"] or ""
     m = re.search(r"^\s*날짜:\s*(\d{4}-\d{2}-\d{2})\s*$", body, re.M)
-    date = m.group(1) if m else d["createdAt"][:10]
+    created = datetime.fromisoformat(d["createdAt"].replace("Z", "+00:00")).astimezone(ZoneInfo("Asia/Seoul"))
+    date = m.group(1) if m else created.strftime("%Y-%m-%d")
     body = re.sub(r"^\s*날짜:.*$", "", body, flags=re.M).strip()
     return {"date": date, "title": d["title"], "summary": summarize(body), "url": d["url"]}
 
