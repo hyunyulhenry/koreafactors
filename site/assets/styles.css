@@ -406,7 +406,7 @@ pre {
   }
   .home-main .summary-card {
     flex: none;
-    --st-pad-y: clamp(6px, 3.4vh - 17.5px, 16px);
+    --st-pad-y: clamp(4px, 3.4vh - 24px, 8px);
   }
   .chart-card .tab-panel {
     flex: 1;
@@ -596,15 +596,15 @@ pre {
 
 /* 표 크기는 변수로 둔다. 홈 한 화면 배치에서는 행 여백만 화면 높이에 비례시킨다 */
 .summary-card {
-  --st-title: var(--fs-base);
-  --st-sub: var(--fs-xs);
-  --st-font: var(--fs-base);
-  --st-head: var(--fs-sm);
-  --st-unit: var(--fs-xs);
-  --st-pad-y: 14px;
+  --st-title: var(--fs-sm);
+  --st-sub: 12px;
+  --st-font: var(--fs-xs);
+  --st-head: 12px;
+  --st-unit: 11px;
+  --st-pad-y: 7px;
 }
 .summary-card .card-head {
-  padding: 14px 24px 0;
+  padding: 10px 24px 0;
 }
 .summary-card .card-head h2 {
   font-size: var(--st-title);
@@ -1280,16 +1280,9 @@ pre {
   .home-side {
     gap: 12px;
   }
-  .summary-card {
-    --st-title: var(--fs-base);
-    --st-sub: var(--fs-xs);
-    --st-font: var(--fs-base);
-    --st-head: var(--fs-xs);
-    --st-unit: var(--fs-xs);
-  }
   .stats-table th,
   .stats-table td {
-    padding: 9px 4px;
+    padding: 6px 4px;
   }
   .stats-table th:first-child {
     width: 70px;
@@ -1301,7 +1294,7 @@ pre {
   .stats-table th[scope="row"] .unit {
     display: block;
     margin-left: 0;
-    font-size: var(--fs-xs);
+    font-size: var(--st-unit);
   }
   .stats-table th:last-child,
   .stats-table td:last-child {
